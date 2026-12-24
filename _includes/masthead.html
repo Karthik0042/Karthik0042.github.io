@@ -3,8 +3,8 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav" aria-label="Main">
-        <button type="button" class="hidden" aria-label="More pages" aria-expanded="false"><span class="greedy-nav__label" aria-hidden="true">Menu</span></button>
+      <nav id="main-nav" class="greedy-nav" aria-label="Main">
+        <button type="button" class="hidden" aria-expanded="false" aria-controls="main-nav-more">Menu</button>
         <ul class="visible-links">
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
@@ -15,24 +15,40 @@
             <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
           {% endfor %}
         </ul>
-        <ul class="hidden-links hidden"></ul>
+        <ul class="hidden-links hidden" id="main-nav-more"></ul>
       </nav>
     </div>
   </div>
 </div>
 <script>
 (function () {
-  /* Keep the menu button's state readable to screen readers, and close the menu on Escape. */
-  var nav = document.getElementById('site-nav'), btn = nav.querySelector('button'), menu = nav.querySelector('.hidden-links');
-  function sync() { btn.setAttribute('aria-expanded', String(!menu.classList.contains('hidden'))); }
-  btn.addEventListener('click', function () { setTimeout(sync, 0); });
-  /* The first measurement can run before the fonts and photo settle; measure again so links that fit come back. */
-  window.addEventListener('load', function () { setTimeout(function () {
-    for (var i = menu.children.length; i > 0; i--) window.dispatchEvent(new Event('resize'));   /* one link returns per event */
-  }, 150); });
+  /* Links that don't fit move into the Menu button. Every pass starts from the full list, so the
+     result depends only on the current width. (The theme's own version looks for #site-nav.) */
+  var nav = document.getElementById('main-nav'), btn = nav.querySelector('button');
+  var links = nav.querySelector('.visible-links'), menu = nav.querySelector('.hidden-links');
+  function open(yes) {
+    menu.classList.toggle('hidden', !yes);
+    btn.classList.toggle('close', yes);
+    btn.setAttribute('aria-expanded', String(yes));
+  }
+  function fit() {
+    while (menu.firstChild) links.appendChild(menu.firstChild);
+    btn.classList.add('hidden');
+    if (links.offsetWidth > nav.clientWidth) {
+      btn.classList.remove('hidden');
+      while (links.children.length > 1 && links.offsetWidth > nav.clientWidth - btn.offsetWidth - 12) {
+        menu.insertBefore(links.lastElementChild, menu.firstChild);
+      }
+    }
+    if (!menu.children.length) open(false);
+  }
+  btn.addEventListener('click', function () { open(menu.classList.contains('hidden')); });
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || menu.classList.contains('hidden')) return;
-    menu.classList.add('hidden'); btn.classList.remove('close'); sync(); btn.focus();
+    if (e.key === 'Escape' && !menu.classList.contains('hidden')) { open(false); btn.focus(); }
   });
+  var width = 0;
+  window.addEventListener('resize', function () { if (window.innerWidth !== width) { width = window.innerWidth; fit(); } });
+  window.addEventListener('load', fit);
+  fit();
 })();
 </script>

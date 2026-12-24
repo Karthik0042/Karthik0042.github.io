@@ -6,6 +6,7 @@
   <div class="cv__entry">
     <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
     <p class="cv__org">{{ p.authors }}. {{ p.venue }}</p>
+    {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
   </div>
   {% endfor %}
 </section>

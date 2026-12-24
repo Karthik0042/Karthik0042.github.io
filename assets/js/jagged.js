@@ -44,6 +44,7 @@
     var w = el.offsetWidth, h = el.offsetHeight;
     if (!w || !h) return;
     J = Math.min(J, w / 12, h / 12);   /* gentler on small boxes, so nothing important is cut off */
+    if (w < 500) J = Math.min(J, w / 34);   /* phones: shallow cuts that never reach the text */
     var pts = [];
     edgePoints(w, J).forEach(function (q) { pts.push([q[0], q[1]]); });            /* top */
     edgePoints(h, J).forEach(function (q) { pts.push([w - q[1], q[0]]); });        /* right */

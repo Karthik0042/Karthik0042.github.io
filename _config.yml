@@ -24,7 +24,7 @@ author:
   avatar           : "Realistic_pic.jpg"
   name             : "Karthik R"
   pronouns         : # example: "she/her"  
-  bio              : "Life Finds a way"
+  bio              : "Life finds a way"
   location         : "Chennai"
   employer         : "IIT Madras"
   uri              : # URL
@@ -171,6 +171,7 @@ exclude:
   - node_modules
   - package.json
   - tmp
+  - tools
   - vendor
 keep_files:
   - .git

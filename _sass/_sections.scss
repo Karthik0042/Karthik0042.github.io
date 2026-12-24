@@ -374,3 +374,7 @@ $card-text: #d4d4d4;
 }
 
 .publications { margin: 0 0 3em; }
+
+/* Course pages: use the full column and the site's gold links */
+.course-detail__list a, .course-detail__text a { color: $gold-color; }
+@media (min-width: 1200px) { .page:has(.course-detail__header) { padding-right: 1em; } }

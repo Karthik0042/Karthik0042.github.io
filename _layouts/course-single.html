@@ -36,7 +36,7 @@ layout: default
 
           {% if page.learnings and page.learnings != "" %}
             <section class="course-detail__section">
-              <h2>What I Learnt</h2>
+              <h2>About the work</h2>
               <div class="course-detail__text">{{ page.learnings | markdownify }}</div>
             </section>
           {% endif %}
@@ -46,14 +46,7 @@ layout: default
               <h2>Projects</h2>
               <ul class="course-detail__list">
                 {% for project in page.projects %}
-                  <li>
-                    {% if project.link %}
-                      <a href="{% if project.link contains '://' %}{{ project.link }}" target="_blank" rel="noopener noreferrer{% else %}{{ project.link | relative_url }}{% endif %}">{{ project.title }}</a>
-                    {% else %}
-                      {{ project.title }}
-                    {% endif %}
-                    {% if project.description %} &mdash; {{ project.description }}{% endif %}
-                  </li>
+                  <li>{% if project.link %}<a href="{% if project.link contains '://' %}{{ project.link }}" target="_blank" rel="noopener noreferrer{% else %}{{ project.link | relative_url }}{% endif %}">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}{% if project.description %}. {{ project.description }}{% endif %}</li>
                 {% endfor %}
               </ul>
             </section>

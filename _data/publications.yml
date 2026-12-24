@@ -1,9 +1,11 @@
 # Shown on the Projects and CV pages, newest first.
 - title: "Evolutionary Neuro-Fluid Morphogenesis: A Differentiable Agent-Based Framework for Open-Ended Behavioral Adaptation in Mass-Conserving Cellular Automata"
-  authors: "Karthik Rajesh"
+  authors: "<strong>Karthik Rajesh</strong>"
+  summary: "Gives soft digital creatures a small evolved brain, so they can sense food and move towards it."
   venue: "arXiv preprint, December 2026"
   url: "https://arxiv.org/abs/2612.09488"
 - title: "Prediction of Systemic Lupus Erythematosus from Genotype and Gene-Expression Data: Batch Correction and Leakage-Free Evaluation"
-  authors: "Vasudha Kannan, R Karthik, Aldis Daniel, Hitesh Kandarpa"
+  authors: "Vasudha Kannan, <strong>R Karthik</strong>, Aldis Daniel, Hitesh Kandarpa"
+  summary: "Predicts lupus from genotype and gene expression, and shows how pooling studies can make a model look better than it is."
   venue: "bioRxiv preprint, October 2026"
   url: "https://www.biorxiv.org/content/10.64898/2026.10.18.759998v2.full"

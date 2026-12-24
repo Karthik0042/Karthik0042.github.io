@@ -5,7 +5,10 @@ groups:
       - role: "Master's thesis: quantum gene regulatory networks"
         org: "IIT Madras, with Prof. Sanjib Senapati"
         dates: "Aug 2026 to present"
-        summary: "I use quantum walks on Boolean gene networks to find the hub genes that hold a network together."
+        summary: "I use quantum walks on Boolean gene networks to find their hub genes."
+        points:
+          - "Mapping the attractor landscapes of these networks and ranking genes with centrality measures, in Qiskit and NetworkX."
+          - "Extending the method to predict missing regulatory links, compared with classical directed measures."
       - role: "Quantum machine learning for drug screening"
         org: "IIT Madras, with Prof. Sanjib Senapati"
         dates: "May 2026 to present"

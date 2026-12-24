@@ -17,9 +17,9 @@
   featured: true
 
 - key: cosmobiome
-  title: "Making medicine from Martian soil"
+  title: "Designing medicine from Martian soil"
   kicker: "COSMOBIOME, iGEM 2024, gold medal"
-  summary: "A bacterium dissolves silica out of Martian soil, and a diatom uses it to build its cell walls. The pair runs as a closed loop that can be engineered to make drugs. I was Modelling Head."
+  summary: "A bacterium dissolves silica out of Martian soil, and a diatom uses it to build its cell walls. Together they are designed to run as a closed loop that makes drugs. I was Modelling Head."
   highlights:
     - "I worked on making acetaminophen and limonene efficiently, using genome-scale metabolic models."
     - "I also built a dynamic model of how the bacterium dissolves silicon."
@@ -34,7 +34,7 @@
 - key: dam-toolkit
   title: "A switch for bacterial genes"
   kicker: "EPIC, iGEM 2025, silver medal"
-  summary: "EPIC controls gene expression in bacteria by adding methyl marks to DNA. It joins dCas9, a CRISPR protein that binds DNA without cutting it, to the enzyme Dam. I led the team."
+  summary: "EPIC is designed to control gene expression in bacteria by adding methyl marks to DNA. It joins dCas9, a CRISPR protein that binds DNA without cutting it, to the enzyme Dam. I led the team."
   highlights:
     - "We developed a promoter that responds to methylation."
     - "We built a dCas9-Dam plasmid with a flexible linker."
@@ -59,12 +59,11 @@
   featured: false
 
 - key: folding-landscape
-  title: "What 4,674 mutations do to three small proteins"
+  title: "What protein language models make of 4,674 mutations"
   kicker: "Protein language models, team of three"
-  summary: "We ran every single-point mutant of ubiquitin, barnase and GB1 through the protein language models ESM-2 and ESM-1v, then asked whether the models can tell which mutations destabilise the fold."
+  summary: "We ran every single-point mutant of ubiquitin, barnase and GB1 through the protein language models ESM-2 and ESM-1v, then compared how far each mutation moves a protein inside the model with how unstable it is predicted to be."
   highlights:
-    - "The further a mutant sits from the wild type in embedding space, the more the mutation tends to be predicted to destabilise the protein. Spearman correlations ran from 0.17 to 0.57."
-    - "A second part of the project analyses folding kinetics with chevron plots and phi-values."
+    - "The further a mutant sits from the original, the less stable it tends to be. Spearman correlations ran from 0.17 to 0.57."
     - "Team project for BT5340, Protein Folding and Stability."
   tools: ["Python", "PyTorch", "Transformers", "ESM-2", "ESM-1v"]
   image: "renders/folding-landscape.jpg"

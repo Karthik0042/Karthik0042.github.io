@@ -36,3 +36,9 @@
   .cv .points li { margin-bottom: 1pt; }
   .points li::marker { color: #000; }
 }
+
+/* Tighter project lists in the printed CV */
+@media print {
+  .cv__section--compact .cv__org { display: none; }
+  .cv__section--compact .cv__entry { margin-bottom: 0.35em; }
+}

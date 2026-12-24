@@ -32,7 +32,7 @@
   </section>
   {% endfor %}
   {% if featured.size > 0 %}
-  <section class="cv__section">
+  <section class="cv__section cv__section--compact">
     <h2>Selected projects</h2>
     {% for p in featured %}
     <div class="cv__entry">
@@ -44,7 +44,7 @@
   </section>
   {% endif %}
   {% if cv.other_projects.size > 0 %}
-  <section class="cv__section">
+  <section class="cv__section cv__section--compact">
     <h2>Course and other projects</h2>
     {% for p in cv.other_projects %}
     <div class="cv__entry">
