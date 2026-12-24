@@ -21,7 +21,7 @@ repository               : "Karthik0042.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "Realistic_pic.jpg"
+  avatar           : "avatar-400.jpg" # small copy of Realistic_pic.jpg
   name             : "Karthik R"
   pronouns         : # example: "she/her"  
   bio              : "Life finds a way"
@@ -148,7 +148,7 @@ include:
   - .htaccess
   - _pages
 exclude:
-  # Kept in the repo but not published: Academic Pages demo files
+  # Kept in the repo but not published: Academic Pages demo files, and originals of resized images
   - "_pages/archive-layout-with-content.md"
   - "_pages/category-archive.html"
   - "_pages/collection-archive.html"
@@ -167,6 +167,11 @@ exclude:
   - "files/slides1.pdf"
   - "files/slides2.pdf"
   - "files/slides3.pdf"
+  - "images/background.jpg"
+  - "images/masthead-bg.jpg"
+  - "images/New_Profile_Pic.jpg"
+  - "images/profile_pic.jpg"
+  - "images/Realistic_pic.jpg"
   - "images/3953273590_704e3899d5_m.jpg"
   - "images/500x300.png"
   - "images/bio-photo-2.jpg"
@@ -260,6 +265,9 @@ collections:
   courses:
     output: true
     permalink: /courses/:path/
+  work: # project stories, linked from _data/projects.yml with `page:`
+    output: true
+    permalink: /work/:name/
   videos:
     output: false
 
@@ -318,6 +326,14 @@ defaults:
       layout: course-single
       author_profile: true
       comments: true
+      sitemap: false # course files with notes or a project set this to true
+  # _work
+  - scope:
+      path: ""
+      type: work
+    values:
+      layout: work
+      author_profile: true
 
 
 # Sass/SCSS

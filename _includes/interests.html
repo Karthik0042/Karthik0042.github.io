@@ -1,10 +1,15 @@
 {% if site.data.interests.size > 0 %}
 <div class="interest-grid">
   {% for item in site.data.interests %}
+    {% assign img = nil %}
+    {% if item.image %}{% assign img_path = '/images/' | append: item.image %}{% assign img = site.static_files | where: "path", img_path | first %}{% endif %}
     <article class="interest-card">
-      <h2 class="card-title">{{ item.title }}</h2>
-      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
-      {% if item.points.size > 0 %}<ul class="points">{% for p in item.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+      {% if img %}<img class="interest-card__media" src="{{ img_path | relative_url }}" width="1200" height="675" alt="{{ item.image_alt | escape }}" loading="lazy">{% endif %}
+      <div class="interest-card__body">
+        <h2 class="card-title">{{ item.title }}</h2>
+        {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+        {% if item.points.size > 0 %}<ul class="points">{% for p in item.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+      </div>
     </article>
   {% endfor %}
 </div>

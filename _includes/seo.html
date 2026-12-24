@@ -39,10 +39,11 @@
   {% assign seo_author_twitter = seo_author_twitter | replace: "@", "" %}
 {% endif %}
 
-{% assign seo_image = page.header.image | default: page.banner | default: site.og_image %}
+{% assign seo_image = page.header.image | default: page.banner | default: page.image | default: site.og_image %}
 {% unless seo_image contains "://" %}{% assign seo_image = seo_image | prepend: "/images/" | prepend: seo_url %}{% endunless %}
 
-<meta name="description" content="{{ seo_description }}">
+{% if page.collection == "courses" and page.sitemap == false %}{% assign noindex = true %}{% endif %}{% if page.noindex or noindex %}<meta name="robots" content="noindex, follow">
+{% endif %}<meta name="description" content="{{ seo_description }}">
 <meta property="og:image" content="{{ seo_image }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="{{ site.locale | default: "en" }}">

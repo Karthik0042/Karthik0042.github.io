@@ -15,4 +15,14 @@ description: "Every page on Karthik R's website."
   </ul>
 </div>
 
+{% assign stories = site.data.projects | where_exp: "p", "p.page" %}{% if stories.size > 0 %}
+<div class="courses-panel" markdown="0">
+  <h2 class="courses-panel__heading">Project stories</h2>
+  <ul class="courses-panel__list">
+    {% for p in stories %}
+      <li><a href="{{ p.page | relative_url }}">{{ p.title }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
 {% include academic-courses.html %}

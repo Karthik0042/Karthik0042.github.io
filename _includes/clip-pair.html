@@ -1,0 +1,12 @@
+{% comment %}
+Two short clips side by side, played in step (assets/js/clips.js). Files: assets/video/<name>.mp4 with poster <name>.jpg, 256x256.
+{% raw %}{% include clip-pair.html left="neuro-gen-0" left_label="Before evolution" left_alt="..." right="neuro-gen-20" right_label="After 20 generations" right_alt="..." caption="..." %}{% endraw %}
+{% endcomment %}{% assign clip_base = '/assets/video/' | relative_url %}
+<figure class="clip-pair" data-clip-pair>
+<div class="clip-pair__row">
+<div class="clip"><p class="clip__label">{{ include.left_label }}</p><div class="clip__frame"><video muted loop playsinline controls preload="none" width="256" height="256" poster="{{ clip_base }}{{ include.left }}.jpg" src="{{ clip_base }}{{ include.left }}.mp4" aria-label="{{ include.left_alt | default: include.left_label | escape }}"></video></div></div>
+<div class="clip"><p class="clip__label">{{ include.right_label }}</p><div class="clip__frame"><video muted loop playsinline controls preload="none" width="256" height="256" poster="{{ clip_base }}{{ include.right }}.jpg" src="{{ clip_base }}{{ include.right }}.mp4" aria-label="{{ include.right_alt | default: include.right_label | escape }}"></video></div></div>
+</div>
+<button type="button" class="gold-btn clip-pair__toggle" hidden>Play both</button>
+{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

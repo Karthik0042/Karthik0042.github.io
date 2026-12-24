@@ -10,11 +10,11 @@
         {% if img %}<div class="project-card__media{% if project.image contains 'projects/' %} project-card__media--whole{% endif %}"><img src="{{ img_path | relative_url }}" width="1200" height="675" alt="{{ project.image_alt | escape }}" loading="lazy"></div>{% endif %}
         <div class="project-card__body">
           {% if project.kicker %}<p class="kicker">{{ project.kicker }}</p>{% endif %}
-          <h3 class="card-title">{{ project.title }}</h3>
+          <h3 class="card-title">{% if project.page %}<a href="{{ project.page | relative_url }}">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</h3>
           {% if project.summary %}<p>{{ project.summary }}</p>{% endif %}
           {% if project.highlights.size > 0 %}<ul class="points">{% for h in project.highlights %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
           {% if project.tools.size > 0 %}<ul class="chips" aria-label="Tools">{% for t in project.tools %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
-          {% include link-list.html links=project.links title=project.title %}
+          {% include link-list.html links=project.links title=project.title page=project.page %}
         </div>
       </article>
     {% endfor %}

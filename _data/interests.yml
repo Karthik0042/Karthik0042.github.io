@@ -1,11 +1,17 @@
 # "Beyond the Lab" page.
 - title: "Dance and fine arts"
+  image: "renders/hobby-dance.jpg"
+  image_alt: "Render of a black fedora with a red band and a silver sequinned glove on a spotlit stage"
   summary: "I have danced a solo Michael Jackson routine at corporate cultural programmes, and designed costumes for inter-college events."
   points:
     - "I also beatbox and sketch in pencil."
 - title: "Cricket and chess"
+  image: "renders/hobby-chess-cricket.jpg"
+  image_alt: "Render of a red cricket ball among chess pieces on a board"
   summary: "I played cricket at academy level. I play chess too, and enjoy taking games apart afterwards."
 - title: "Games"
+  image: "renders/hobby-games.jpg"
+  image_alt: "Render of a small block-built island with a hill, trees, a house and a toy train on a loop of track"
   summary: "Mostly games where you build or explore something."
   points:
     - "Minecraft, Transport Fever and Subnautica."

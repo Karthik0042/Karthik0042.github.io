@@ -1,15 +1,18 @@
 {% comment %}
 Page title, optional lead sentence and optional 21:9 banner (front matter: lead, banner, banner_alt).
-The banner is used only when the file exists in /images/. Used by the archive and single layouts.
+Project stories (_work) pass their 16:9 project picture instead (image, image_alt) and add a kicker.
+The picture is used only when the file exists in /images/. Used by the archive, single and work layouts.
 {% endcomment %}{% include base_path %}
-{% if page.banner %}{% assign banner_path = '/images/' | append: page.banner %}{% assign banner_file = site.static_files | where: "path", banner_path | first %}{% else %}{% assign banner_file = nil %}{% endif %}
+{% assign head_img = page.banner | default: page.image %}{% assign head_alt = page.banner_alt | default: page.image_alt %}
+{% if head_img %}{% assign banner_path = '/images/' | append: head_img %}{% assign banner_file = site.static_files | where: "path", banner_path | first %}{% else %}{% assign banner_file = nil %}{% endif %}
 {% if page.url == "/" %}
   <h1 class="page__title visually-hidden">{{ page.title }}</h1>
 {% elsif banner_file %}
   <div class="page-banner-wrap">
-    <div class="page-banner" data-dna-shape="12">
-      <img src="{{ base_path }}{{ banner_path }}" width="1600" height="686" alt="{{ page.banner_alt | escape }}" fetchpriority="high">
+    <div class="page-banner{% unless page.banner %} page-banner--wide{% endunless %}" data-dna-shape="12">
+      <img src="{{ base_path }}{{ banner_path }}" {% if page.banner %}width="1600" height="686"{% else %}width="1200" height="675"{% endif %} alt="{{ head_alt | escape }}" fetchpriority="high">
       <div class="page-banner__text">
+        {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
         <h1 class="page__title">{{ page.title }}</h1>
         {% if page.lead %}<p class="page-lead">{{ page.lead }}</p>{% endif %}
       </div>

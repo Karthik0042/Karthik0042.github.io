@@ -111,11 +111,35 @@ def cosmobiome():
         obs.append(ball((0,0,0),r*.34,'crimson'))
         for o in obs:o.parent=root
         root.location=p; root.rotation_euler=rot
-    diatom((-.15,-.2,1.15),2.1,.62,(.5,-.33,.25)); diatom((-3.1,1.6,.62),1.35,.42,(.4,.1,-.6)); diatom((3.2,.9,.72),1.4,.42,(.5,-.5,-.5)); diatom((1.6,3.8,.75),1.2,.36,(.3,.15,.7))
-    for i in range(46):
-        x,y=random.uniform(-5,5),random.uniform(-3.6,4); a=random.uniform(0,3.14); l=.12; r=.055; z=H(x,y)+r*.8; d=V(math.cos(a)*l,math.sin(a)*l,0); cap(V(x,y,z)-d,V(x,y,z)+d,r,random.choice(['crimson','white','gold','crimson']))
+    diatom((-.15,.1,.86),2.1,.62,(.5,-.33,.25)); diatom((-3.1,1.6,.42),1.35,.42,(.4,.1,-.6)); diatom((3.2,.9,.72),1.4,.42,(.5,-.5,-.5)); diatom((-1.5,5.2,.85),1.2,.36,(.3,.15,.7))
+    # bacteria: uneven, slightly bent rods with a clear envelope, a nucleoid inside, fimbriae and some flagella
+    for k,c,e in(('crimson',(.62,.02,.05),(.9,.04,.05)),('gold',(.85,.5,.1),(1,.5,.08)),('white',(.72,.76,.72),(.8,.85,.75))):
+        ghost('mem_'+k,c,.9,.15,.42); P('nuc_'+k,tuple(x*.55 for x in c),0,.45,.18,e); P('hair_'+k,tuple(min(1,x*.8+.12) for x in c),0,.45)
+    def bug(x,y,a,L,r,k,flag):
+        seed=random.uniform(0,99); bend=random.uniform(-.35,.35); n=44;K=28; z=H(x,y)+r*1.0
+        T=lambda s,off=(0,0):V(x+L*s*math.cos(a)-(bend*L*s*s+off[0])*math.sin(a),y+L*s*math.sin(a)+(bend*L*s*s+off[0])*math.cos(a),z+off[1])
+        rod=lambda q,am:[(lambda s,rr:T(s*(1-.0),(rr*math.cos(t),rr*math.sin(t))))(s,q*r*max(0,1-max(0,(abs(s)*L-(L-r)))**2/r**2)**.5*(1+am*noise.noise(Vector((s*L*9/r*.1+seed,math.cos(t)*1.3,math.sin(t)*1.3)))+.06*math.sin(seed+s*5))) for s in np.sin(np.linspace(-math.pi/2,math.pi/2,n)) for t in np.linspace(0,2*np.pi,K,endpoint=False)]
+        F=[(i*K+j,i*K+(j+1)%K,(i+1)*K+(j+1)%K,(i+1)*K+j) for i in range(n-1) for j in range(K)]
+        mesh(rod(1,.30),F,'mem_'+k)
+        blobs([(tuple(T(c0+random.uniform(-.03,.03),(random.uniform(-.24,.24)*r,random.uniform(-.2,.2)*r))),r*random.uniform(.5,.75)) for c0 in np.linspace(-.6,.6,17)],'nuc_'+k,r*.2,.35)
+        for _ in range(52):
+            s=random.uniform(-.96,.96); t=random.uniform(-.5,3.64); rr=r*max(0,1-max(0,(abs(s)*L-(L-r)))**2/r**2)**.5; h=random.uniform(.45,.95)*r; w=random.uniform(-.25,.25)
+            A=[T(s+(w+max(0,abs(s)-.8)*2*np.sign(s))*u*h/L,((rr*.95+h*u)*math.cos(t),(rr*.95+h*u)*math.sin(t)-.25*h*u*u)) for u in(0,.35,.7,1)]
+            tube(A,r*.027,'hair_'+k,radii=[1,.9,.7,.4],res=1)
+        if flag:
+            sg=random.choice((-1,1)); q=[]
+            for u in np.linspace(0,1,90):
+                s=sg*(.97+u*3.0*min(1,.36/L)*1.1); am=r*.75*min(1,u*5); p=T(sg*.97)+(T(s)-T(sg*.97))*V(1,1,0); p2=p+V(-math.sin(a),math.cos(a),0)*am*math.sin(u*24); gz=H(p2[0],p2[1]); p2[2]=max(gz+r*.12,z*(1-u)+(gz+r*.3)*u+am*.5*math.cos(u*24)); q.append(p2)
+            tube(q,r*.085,'hair_'+k,radii=np.linspace(1,.5,90),res=2)
+    put=[]; tries=0
+    while len(put)<30 and tries<4000:
+        tries+=1; x,y=random.uniform(-4.6,4.6),random.uniform(-4.3,3.6)
+        if any(math.hypot(x-p,(y-q))<1.0 for p,q in put) or (abs(y+.2)<.5 and abs(x+.8)<1.6): continue
+        put.append((x,y)); bug(x,y,random.uniform(-.9,.9)+random.choice((0,math.pi)),random.uniform(.3,.4),random.uniform(.095,.115),('crimson','white','gold')[len(put)%3],len(put)%2==0)
     for i in range(60): 
-        x,y=random.uniform(-7,7),random.uniform(-4,8); ball((x,y,H(x,y)+.01),random.uniform(.03,.13),'mars',(1,1.2,.7))
+        x,y=random.uniform(-7,7),random.uniform(-4,8)
+        if any(math.hypot(x-p,y-q)<.55 for p,q in put): continue
+        ball((x,y,H(x,y)+.01),random.uniform(.03,.13),'mars',(1,1.2,.7))
 def dam():
     setup(*C_,(0,-11,1.4),lens=40,key=.8,fs=1.4)
     P('mark',(.35,.0,.015),0,.25,.95,(1,.0,.035)); P('prot',(.5,.42,.29),0,.3,coat=.35,Subsurface_Weight=.0)
@@ -239,15 +263,239 @@ def lrrk2():
     for i in (r1[4],r4[3]):
         d=nrm(P3[i]*V(.6,0,1)+V(0,.3,0)); 
         for k in range(5): ball(P3[i]+d*(.34+.17*k),.03,'hb')
-ALL=dict(hobbies=hobbies,portfolio=portfolio,experience=experience,online=online,cv=cv,cosmobiome=cosmobiome,**{'dam-toolkit':dam,'quantum-folding':quantum,'folding-landscape':landscape,'grid-ecosystem':grid},lrrk2=lrrk2)
+def lathe(prof,p,mat,K=64,sub=0):
+    """solid of revolution; prof is (radius,height) pairs"""
+    prof=np.array(prof,float)
+    o=mesh([(r*math.cos(a),r*math.sin(a),z) for r,z in prof for a in np.linspace(0,2*np.pi,K,endpoint=False)],[(i*K+q,i*K+(q+1)%K,(i+1)*K+(q+1)%K,(i+1)*K+q) for i in range(len(prof)-1) for q in range(K)],mat)
+    o.location=p; return o
+def boxes(items,mat,bev=.04):
+    """many bevelled boxes in one mesh: (centre,size) or (centre,size,z-rotation)"""
+    b=bmesh.new(); bmesh.ops.create_cube(b,size=1); bmesh.ops.bevel(b,geom=b.edges[:],offset=bev,segments=2,affect='EDGES'); vv=np.array([v.co[:] for v in b.verts]); ff=[[v.index for v in f.verts] for f in b.faces]; b.free()
+    vs=[];fs=[]
+    for it in items:
+        c,sz=V(*it[0]),V(*it[1]); a=it[2] if len(it)>2 else 0; n=len(vs)
+        q=np.sign(vv)*(sz/2-bev)+(vv-np.sign(vv)*(.5-bev)); ca,sa=math.cos(a),math.sin(a)
+        vs+=list(np.c_[q[:,0]*ca-q[:,1]*sa,q[:,0]*sa+q[:,1]*ca,q[:,2]]+c); fs+=[[n+k for k in f] for f in ff]
+    return mesh(vs,fs,mat,False)
+def spot(loc,tgt,e,deg,blend=.25,r=.15,col=(1,.95,.86)):
+    l=bpy.data.lights.new('sp','SPOT'); l.energy=e; l.spot_size=math.radians(deg); l.spot_blend=blend; l.shadow_soft_size=r; l.color=col
+    o=link(bpy.data.objects.new('sp',l)); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); return o
+def bump(mat,scale,strength,dist,detail=4):
+    nt=M[mat].node_tree;n=nt.nodes; no=n.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=scale;no.inputs['Detail'].default_value=detail; tc=n.new('ShaderNodeTexCoord');bu=n.new('ShaderNodeBump');bu.inputs['Strength'].default_value=strength;bu.inputs['Distance'].default_value=dist
+    nt.links.new(tc.outputs['Object'],no.inputs['Vector']);nt.links.new(no.outputs[0],bu.inputs['Height']);nt.links.new(bu.outputs[0],n['Principled BSDF'].inputs['Normal'])
+def dance():
+    setup(*C_,(0,-10.6,4.3),(0,0,1.0),lens=52,key=.22,fs=2.2,focus=10.6)
+    P('stage',(.06,.034,.024),0,.6,Specular_IOR_Level=.3); P('felt',(.011,.0105,.012),0,.8,Sheen_Weight=.10,Sheen_Roughness=.35,Specular_IOR_Level=.22); P('satin',(.5,.006,.025),0,.3,coat=.3); P('cloth',(.85,.85,.86),0,.5); P('seq',(.92,.92,.94),.55,.2,coat=.4)
+    bump('felt',110,.16,.008); bump('stage',7,.12,.03)
+    off=[random.uniform(-3,3) for _ in range(34)]; boxes([((off[j]+k*14,j*.62-5,-.1),(13.98,.605,.2)) for j in range(34) for k in(-2,-1,0,1,2)],'stage',.012)
+    # fedora, front towards +x in its own frame
+    K=180; th=np.linspace(0,2*np.pi,K,endpoint=False); wrap=np.arctan2(np.sin(th),np.cos(th)); H0=1.12
+    base=np.c_[1.0*np.cos(th),.8*np.sin(th)]
+    def ring(k,z): return [tuple(q) for q in np.c_[base*np.reshape(k,(-1,1)),np.broadcast_to(z,(K,))]]
+    pinch=np.exp(-((np.abs(wrap)-.62)/.3)**2); R=[]
+    for r in np.linspace(1.78,1.03,26):
+        q=(r-1.03)/.75; R.append(ring(r,.05+.30*q**2.2*np.sin(th)**2-.17*q**1.5*np.exp(-(wrap/.75)**2)+.13*q**2*np.exp(-((np.abs(wrap)-np.pi)/.7)**2)))
+    for sv in np.linspace(0,1,36):
+        top=H0*(1+.05*np.cos(th)); k=1-.17*sv-.27*sv**1.5*pinch-.09*np.clip((sv-.86)/.14,0,1)**2; R.append(ring(k,.05+top*sv)); last=(k,.05+top)
+    for q in np.linspace(.97,.0,30):
+        xy=base*last[0][:,None]*q; dome=.05*(1-q**2); cr=.34*np.exp(-(xy[:,1]/.17)**2)*np.clip((1-q)/.28,0,1)**1.3*np.clip((xy[:,0]+.75)/.5,0,1)
+        R.append([tuple(v) for v in np.c_[xy,(last[1]*q+(H0+.05)*(1-q))+dome-cr]])
+    hat=bpy.data.objects.new('hat',None); link(hat); n=len(R); f=[(i*K+j,(i+1)*K+j,(i+1)*K+(j+1)%K,i*K+(j+1)%K) for i in range(n-1) for j in range(K)]
+    o=mesh([v for r in R for v in r],f,'felt'); md=o.modifiers.new('s','SOLIDIFY'); md.thickness=.045; o.parent=hat
+    edge=tube([v for v in R[0]],.034,'felt',True); edge.parent=hat
+    prof=[(1.0,.0),(1.075,.02),(1.07,.27),(1.0,.29)]; vs=[]
+    for rr,z in prof:
+        sv=max(z,0)/H0; k=(rr-.17*sv-.27*sv**1.5*pinch); vs+=ring(k,.06+z)
+    b=mesh(vs,[(i*K+j,i*K+(j+1)%K,(i+1)*K+(j+1)%K,(i+1)*K+j) for i in range(3) for j in range(K)],'satin'); b.parent=hat
+    # flat bow on the wearer's side of the band
+    y=-.885
+    for s in(-1,1):
+        w=[]; F=[]
+        for i in range(13):
+            u=i/12; hh=.085+.075*math.sin(u*1.75); 
+            for j in range(9): vq=-1+j/4; w.append((.05+s*.27*u,y+.02-.055*math.sin(math.pi*u)**.7+.02*u*u-.012*math.cos(vq*5),.21+hh*vq))
+        F=[(i*9+j,i*9+j+1,(i+1)*9+j+1,(i+1)*9+j) for i in range(12) for j in range(8)]; q=mesh(w,F,'satin'); q.modifiers.new('s','SOLIDIFY').thickness=.03; q.parent=hat
+    kn=ball((.05,y-.035,.21),1,'satin',(.055,.035,.105)); kn.parent=hat
+    hat.location=(-1.35,.1,.17); hat.rotation_euler=(.0,.0,-.8); hat.scale=(1.12,)*3
+    # glove: capsules fused into one skin, then covered with sequin discs
+    b=bmesh.new()
+    def el(p,r,sc=(1,1,1),rot=0):
+        from mathutils import Matrix
+        bmesh.ops.create_uvsphere(b,u_segments=24,v_segments=16,radius=1,matrix=Matrix.Translation(p)@Matrix.Rotation(rot,4,'Y')@Matrix.Diagonal((r*sc[0],r*sc[1],r*sc[2],1)))
+    def limb(P0,rs):
+        for (a,b1),(ra,rb) in zip(zip(P0,P0[1:]),zip(rs,rs[1:])):
+            for t in np.linspace(0,1,14): el(tuple(V(*a)*(1-t)+V(*b1)*t),ra*(1-t)+rb*t,(1,.92,1))
+    limb([(0,0,.12),(0,0,.45),(0,0,.75)],[.33,.27,.31]); el((0,0,1.02),.43,(1,.5,1.05)); el((-.05,-.03,.95),.36,(1,.6,1))
+    limb([(-.31,0,1.2),(-.42,-.05,1.62),(-.47,-.03,1.98)],[.125,.115,.095]); limb([(-.11,0,1.3),(-.13,-.04,1.8),(-.14,0,2.24)],[.13,.12,.098])
+    limb([(.1,0,1.3),(.15,-.03,1.76),(.19,0,2.14)],[.128,.117,.095]); limb([(.29,0,1.18),(.42,-.02,1.52),(.52,0,1.82)],[.115,.102,.082]); limb([(-.24,-.05,.78),(-.55,-.12,1.02),(-.80,-.16,1.32)],[.17,.14,.105])
+    me=bpy.data.meshes.new('g'); b.to_mesh(me); b.free(); g=link(bpy.data.objects.new('g',me)); r=g.modifiers.new('r','REMESH'); r.mode='VOXEL'; r.voxel_size=.028; sm=g.modifiers.new('s','SMOOTH'); sm.factor=.5; sm.iterations=7
+    m2=bpy.data.meshes.new_from_object(g.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(g)
+    m2.materials.append(M['cloth']); 
+    for q in m2.polygons: q.use_smooth=True
+    gl=link(bpy.data.objects.new('glove',m2)); C=np.zeros(len(m2.polygons)*3);N=C.copy(); m2.polygons.foreach_get('center',C);m2.polygons.foreach_get('normal',N);C=C.reshape(-1,3);N=N.reshape(-1,3)
+    rng=np.random.RandomState(2); idx=rng.permutation(len(C)); cell={}; d=.043; vs=[];fs=[]
+    for i in idx:
+        c=C[i]; key=tuple((c//d).astype(int)); ok=True
+        for a in(-1,0,1):
+            for e in(-1,0,1):
+                for h in(-1,0,1):
+                    for q in cell.get((key[0]+a,key[1]+e,key[2]+h),()):
+                        if np.sum((q-c)**2)<d*d: ok=False
+        if not ok: continue
+        cell.setdefault(key,[]).append(c); nn=nrm(N[i]+rng.normal(0,.13,3)+V(0,0,.12)); _,u,w=frame(nn); n0=len(vs); 
+        for k in range(10): a=k*math.pi/5; vs.append(c+N[i]*.011+.027*(math.cos(a)*u+math.sin(a)*w))
+        fs.append(tuple(range(n0,n0+10)))
+    sq=mesh(vs,fs,'seq',False); hem=tube([(.36*math.cos(a),.33*math.sin(a),0) for a in np.linspace(0,2*np.pi,60,endpoint=False)],.045,'gold',True)
+    for q in(gl,sq,hem): q.location=(1.75,-.35,.045); q.rotation_euler=(0,0,.22); q.scale=(1.13,)*3
+    spot((-.6,-2.4,9.5),(.15,.0,0),4200,33,.12,.1); area((1,6,4.5),(0,0,.8),200,2.2,(1,.9,.75)); area((-6,2.5,2.2),(-1.2,0,.9),160,1.5,(1,.35,.3))
+    # soft visible beam
+    m=P('beam',(0,0,0)); nt=m.node_tree;n=nt.nodes; t=n.new('ShaderNodeBsdfTransparent');em=n.new('ShaderNodeEmission');em.inputs[0].default_value=(1,.9,.72,1);ad=n.new('ShaderNodeAddShader');lw=n.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.5;mt=n.new('ShaderNodeMath');mt.operation='SUBTRACT';mt.inputs[0].default_value=1;pw=n.new('ShaderNodeMath');pw.operation='POWER';pw.inputs[1].default_value=2.5;ge=n.new('ShaderNodeNewGeometry');sx=n.new('ShaderNodeSeparateXYZ');mr=n.new('ShaderNodeMapRange');mr.inputs[1].default_value=.2;mr.inputs[2].default_value=5;mr.inputs[3].default_value=0;mr.inputs[4].default_value=.045;mu=n.new('ShaderNodeMath');mu.operation='MULTIPLY';L=nt.links.new
+    L(lw.outputs['Facing'],mt.inputs[1]);L(mt.outputs[0],pw.inputs[0]);L(ge.outputs['Position'],sx.inputs[0]);L(sx.outputs[2],mr.inputs[0]);L(pw.outputs[0],mu.inputs[0]);L(mr.outputs[0],mu.inputs[1]);L(mu.outputs[0],em.inputs[1]);L(t.outputs[0],ad.inputs[0]);L(em.outputs[0],ad.inputs[1]);L(ad.outputs[0],n['Material Output'].inputs[0])
+    top=V(-.6,2.0,9.5); bt=V(.15,2.0,0); KK=96; a=np.linspace(0,2*np.pi,KK,endpoint=False); vs=[tuple(top+V(.12*math.cos(x),.12*math.sin(x),0)) for x in a]+[tuple(bt+V(2.9*math.cos(x),1.2*math.sin(x),0)) for x in a]
+    c=mesh(vs,[(j,(j+1)%KK,KK+(j+1)%KK,KK+j) for j in range(KK)],'beam'); c.visible_shadow=c.visible_diffuse=c.visible_glossy=False
+def chess():
+    setup(*C_,(1.2,-9.5,3.9),(.15,.1,.80),lens=61,key=.75,fs=.9,focus=9.75)
+    P('sqd',(.012,.011,.012),0,.42,Specular_IOR_Level=.22); P('sql',(.13,.045,.03),0,.42,Specular_IOR_Level=.22); P('leather',(.42,.006,.018),0,.34,coat=.35); P('leather2',(.3,.004,.012),0,.4,coat=.2); bump('leather',38,.22,.02); P('jet',(.03,.028,.03),0,.22,coat=.3)
+    for m,w in(('sqd',0),('sql',1)): boxes([((i,j,-.1),(.985,.985,.2)) for i in range(-4,4) for j in range(-3,5) if (i+j)%2==w],m,.015)
+    boxes([((-.5,.5,-.16),(8.5,8.5,.2))],'gold',.04); P('table',(.012,.01,.01),0,.8,Specular_IOR_Level=.2); boxes([((-.5,.5,-.32),(60,60,.1))],'table',.01)
+    base=lambda r:[(0,0),(r*.97,0),(r,.03),(r,.1),(r*.95,.135),(r*.86,.15),(r*.86,.18),(r*.92,.2),(r*.92,.235),(r*.8,.27),(r*.66,.33)]
+    def sm(p,k=6):  # soften the profile without losing the collars
+        p=np.array(p,float); s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]; t=np.linspace(0,s[-1],260); q=np.c_[np.interp(t,s,p[:,0]),np.interp(t,s,p[:,1])]
+        w=np.ones(k)/k
+        for c in(0,1): e=np.pad(q[:,c],(k,k),'edge'); q[:,c]=np.convolve(e,w,'same')[k:-k]
+        return np.maximum(q,0)
+    collar=lambda r,z:[(r*.62,z-.03),(r,z),(r,z+.035),(r*.62,z+.065)]
+    def king(p,m):
+        lathe(sm(base(.36)+[(.17,.55),(.135,.85),(.14,1.0)]+collar(.24,1.05)+collar(.19,1.15)+[(.14,1.23),(.22,1.5),(.235,1.55),(.21,1.585),(.12,1.64),(.05,1.67),(0,1.68)]),p,m)
+        boxes([(V(*p)+V(0,0,1.80),(.075,.07,.27)),(V(*p)+V(0,0,1.82),(.21,.06,.075))],m,.012)
+    def queen(p,m):
+        lathe(sm(base(.35)+[(.16,.52),(.125,.8),(.13,.95)]+collar(.225,1.0)+collar(.175,1.09)+[(.13,1.16),(.2,1.38),(.235,1.47),(.2,1.475),(.15,1.44),(.12,1.47),(.05,1.52),(0,1.53)],4),p,m)
+        for a in np.linspace(0,2*np.pi,9,endpoint=False): ball(V(*p)+V(.212*math.cos(a),.212*math.sin(a),1.475),.042,m)
+        ball(V(*p)+V(0,0,1.56),.065,m)
+    def bishop(p,m):
+        o=lathe(sm(base(.32)+[(.14,.48),(.105,.72),(.11,.84)]+collar(.2,.88)+[(.1,.98),(.165,1.08),(.17,1.15),(.12,1.27),(.05,1.35),(0,1.36)],5),p,m); ball(V(*p)+V(0,0,1.385),.048,m)
+        b=bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b,verts=b.verts[:],dist=1e-5); bmesh.ops.recalc_face_normals(b,faces=b.faces[:]); b.to_mesh(o.data); b.free()
+        # cut the mitre slot
+        c=boxes([((0,0,0),(.034,.6,.24))],m,.002); c.location=V(*p)+V(.12,0,1.25); c.rotation_euler=(0,.62,0); c.hide_render=True; q=o.modifiers.new('b','BOOLEAN'); q.operation='DIFFERENCE'; q.object=c; q.solver='EXACT'
+    def pawn(p,m): lathe(sm(base(.29)+[(.125,.42),(.09,.6)]+collar(.175,.63)+[(.09,.71)],5),p,m); ball(V(*p)+V(0,0,.83),.155,m)
+    def rook(p,m):
+        lathe(sm(base(.33)+[(.19,.5),(.175,.75)]+collar(.25,.8)+[(.24,.88),(.255,1.0),(.255,1.02),(.17,1.02),(.17,.95),(0,.95)],3),p,m)
+        for a in np.linspace(0,2*np.pi,6,endpoint=False): o=boxes([((0,0,0),(.085,.17,.13))],m,.01); o.location=V(*p)+V(.212*math.cos(a),.212*math.sin(a),1.075); o.rotation_euler=(0,0,a)
+    king((-1,0,0),'gold'); queen((-2,1,0),'jet'); bishop((0,1,0),'ivory'); pawn((-2,-1,0),'ivory'); rook((2,1,0),'jet'); pawn((0,3,0),'gold'); pawn((-3,2,0),'gold'); king((1,3,0),'ivory'); bishop((3,3,0),'gold'); rook((-3,4,0),'ivory')
+    # cricket ball at true scale against the pieces, seam in its local xy plane
+    r=.655; root=link(bpy.data.objects.new('ball',None)); obs=[]
+    o=ball((0,0,0),r,'leather'); obs.append(o); t=np.linspace(0,2*np.pi,240,endpoint=False)
+    obs.append(sweep([(1.0*(r+.001)*math.cos(a),(r+.001)*math.sin(a),0) for a in np.linspace(0,2*np.pi+.01,200)],V(0,0,1),.085,.012,'leather2')); 
+    obs.append(tube([(r*1.017*math.cos(a),r*1.017*math.sin(a),0) for a in t],.006,'jet',True,res=2))
+    for z in(-.064,-.036,.036,.064):
+        q=math.sqrt((r+.012)**2-z*z)+.002
+        for k in range(84):
+            a=(k+(.5 if abs(z)<.05 else 0))*2*np.pi/84; da=.030; dz=.007*(1 if z>0 else -1); obs.append(tube([(q*math.cos(a+s*da),q*math.sin(a+s*da),z+s*dz) for s in(-1,-.6,0,.6,1)],.0085,'gold',radii=[.5,.95,1.05,.95,.5],res=2))
+    for o in obs:o.parent=root
+    root.location=(1.02,-.72,r); root.rotation_mode='QUATERNION'; vw=nrm((.1,-.93,.36)); up=nrm(np.cross((1,0,0),vw))*-1; up=up*np.sign(up[2]); root.rotation_quaternion=Vector(.42*vw+.9*(math.cos(.45)*V(1,0,0)-math.sin(.45)*up)).to_track_quat('Z','Y')
+    area((-3.5,6,4.5),(0,0,.8),130,2,(1,.85,.65))
+def games():
+    setup(*C_,(9.5,-15.5,11.2),(-.3,0,1.75),lens=36,key=1.15,fs=2.0,scale=1.6)
+    P('turf',(.10,.20,.055),0,.75); P('turf2',(.13,.235,.065),0,.75); P('soil',(.16,.07,.035),0,.85); P('rock',(.13,.125,.125),0,.6); P('snow',(.75,.74,.72),0,.5); P('sand',(.5,.34,.14),0,.8)
+    P('leaf',(.055,.15,.05),0,.7); P('leaf2',(.40,.012,.025),0,.6); P('wood',(.12,.055,.03),0,.7); P('sea',(.012,.075,.09),0,.1,coat=.6); P('foam',(.35,.45,.46),0,.35); P('lamp',(1,.75,.3),0,.3,3,(1,.62,.2)); P('steel',(.55,.56,.58),1,.28); P('base',(.02,.019,.02),0,.3,coat=.4)
+    from mathutils import noise
+    N=7; rad=lambda x,y:max(abs(x),abs(y))*.55+.45*math.hypot(x,y)+2.6*noise.noise(Vector((x*.27,y*.27,7)))
+    W=8; land={}
+    a0,b0=5,4  # track rectangle half extents
+    trk=lambda x,y:(abs(x)==a0 and abs(y)<=b0) or (abs(y)==b0 and abs(x)<=a0)
+    for x in range(-W,W+1):
+        for y in range(-W+1,W):
+            q=rad(x,y); near=min(abs(abs(x)-a0) if abs(y)<=b0+1 else 9,abs(abs(y)-b0) if abs(x)<=a0+1 else 9)
+            if near<=1 and abs(x)<=a0+1 and abs(y)<=b0+1: land[x,y]=1
+            elif q<7.0 or (abs(x)<=a0 and abs(y)<=b0): land[x,y]=1
+    # hill at the back left; the track runs through it
+    for (x,y) in list(land):
+        d=math.hypot(x+2.9,(y-3.6)*1.05); h=4.9*max(0,1-(d/4.6)**1.5)+.5*noise.noise(Vector((x*.8,y*.8,2)))
+        if h>1.0: land[x,y]=1+int(round(h))
+    tops={k:[] for k in('turf','turf2','rock','snow','sand')}; soil=[];rock=[]
+    tun=lambda x,y:trk(x,y) and land[x,y]>1
+    for (x,y),h in land.items():
+        edge=any((x+i,y+j) not in land for i,j in((1,0),(-1,0),(0,1),(0,-1)))
+        lo=0
+        for z in range(0,h):
+            if trk(x,y) and z in(1,2) : continue
+            c=((x,y,z+.5),(1,1,1))
+            if z==h-1:
+                k='snow' if h>=5 else 'rock' if h>=4 else ('sand' if edge and h==1 and not trk(x,y) else random.choice(('turf','turf2'))); 
+                if k in('turf','turf2'): soil.append(((x,y,z+.36),(1,1,.72))); tops[k].append(((x,y,z+.86),(1.02,1.02,.3)))
+                else: tops[k].append(c)
+            else: (rock if z>=2 or random.random()<.25 else soil).append(c)
+    for k,v in tops.items():
+        if v: boxes(v,k,.045)
+    boxes(soil,'soil',.045); boxes(rock,'rock',.045)
+    S=11.5; sea=[];foam=[]
+    for x in range(-9,10):
+        for y in range(-8,9):
+            if (x,y) not in land:
+                nb=any((x+i,y+j) in land for i in(-1,0,1) for j in(-1,0,1)); (foam if nb and random.random()<.35 else sea).append(((x,y,.22+random.uniform(-.05,.05)),(1,1,.6)))
+    boxes(sea,'sea',.03); boxes(foam,'foam',.03); boxes([((0,0,-.35),(19.6,17.6,.6))],'base',.08); P('table',(.012,.01,.01),0,.8,Specular_IOR_Level=.2); boxes([((0,0,-.7),(160,160,.1))],'table',.01)
+    # track: sleepers and two rails with square corners filled by a curve
+    sl=[];zt=1.0
+    pts=[]; rr=1.2
+    for cx,cy,a1 in((a0-rr,b0-rr,0),(-a0+rr,b0-rr,90),(-a0+rr,-b0+rr,180),(a0-rr,-b0+rr,270)):
+        for a in np.linspace(a1,a1+90,14): pts.append((cx+rr*math.cos(math.radians(a)),cy+rr*math.sin(math.radians(a))))
+    pts=np.array(pts+[pts[0]]); seg=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]; Lr=seg[-1]
+    def at(s): s%=Lr; return V(np.interp(s,seg,pts[:,0]),np.interp(s,seg,pts[:,1]))
+    def hd(s): d=at(s+.05)-at(s-.05); return math.atan2(d[1],d[0])
+    ns=int(Lr/.42)
+    for i in range(ns): s=i*Lr/ns; p=at(s); sl.append(((p[0],p[1],zt+.05),(.2,.86,.1),hd(s)))
+    boxes(sl,'wood',.015)
+    for sd in(-.27,.27):
+        ln=[]
+        for s in np.linspace(0,Lr,240,endpoint=False): p=at(s);a=hd(s); ln.append((p[0]-sd*math.sin(a),p[1]+sd*math.cos(a),zt+.13))
+        tube(ln,.045,'steel',True,res=2)
+    # train on the front straight, heading right (direction of increasing arc length)
+    s0=min(np.linspace(0,Lr,900),key=lambda s:np.linalg.norm(at(s)-V(3.0,-b0)))
+    def car(s,parts):
+        p=at(s);a=hd(s);ca,sa=math.cos(a),math.sin(a); by={}
+        for m,c,z in parts: by.setdefault(m,[]).append(((p[0]+c[0]*ca-c[1]*sa,p[1]+c[0]*sa+c[1]*ca,zt+.17+c[2]),z,a))
+        for m,v in by.items(): boxes(v,m,.03)
+        for u in(-.42,.0,.42):
+            for v in(-.33,.33): q=lathe([(0,-.04),(.15,-.04),(.17,-.02),(.17,.02),(.15,.04),(0,.04)],(p[0]+u*ca-v*sa,p[1]+u*sa+v*ca,zt+.33),'gold',28); q.rotation_euler=(math.pi/2,0,a)
+    car(s0,[('base',(0,0,.22),(1.5,.6,.14)),('crimson',(.22,0,.56),(1.0,.56,.56)),('crimson',(-.45,0,.75),(.52,.74,.95)),('lamp',(-.45,-.36,.93),(.28,.07,.3)),('lamp',(-.45,.36,.93),(.28,.07,.3)),('base',(-.45,0,1.27),(.66,.86,.1)),('gold',(.5,0,1.0),(.2,.2,.4)),('gold',(.5,0,1.22),(.3,.3,.1)),('gold',(.1,0,.9),(.2,.2,.18)),('lamp',(.75,0,.62),(.08,.2,.2)),('gold',(.78,0,.24),(.14,.66,.16))])
+    for k,m in((1,'gold'),(2,'snow')): car(s0-1.72*k,[('base',(0,0,.22),(1.4,.6,.14)),('base',(.8,0,.22),(.35,.12,.08)),('crimson' if m=='snow' else 'wood',(0,0,.47),(1.36,.74,.4))]+([('gold',(random.uniform(-.5,.5),random.uniform(-.2,.2),.72+random.uniform(0,.08)),(.26,.26,.26)) for _ in range(16)] if m=='gold' else [('snow',(0,0,.86),(1.3,.7,.42)),('base',(0,0,1.12),(1.44,.84,.1))]+[('lamp',(u,v,.88),(.24,.05,.24)) for u in(-.4,0,.4) for v in(-.345,.345)]))
+    boxes([((at(s0)[0]+u,-b0+v,zt+h),(q,q,q),t) for u,v,h,q,t in((.5,0,1.56,.17,.2),(.42,.04,1.72,.22,.6),(.28,-.03,1.92,.28,.1),(.12,.08,2.08,.24,.9),(.05,-.04,2.25,.36,.4),(-.18,.06,2.42,.3,.0),(-.3,0,2.62,.38,.7))],'snow',.03)
+    # trees, cottage
+    def tree(x,y,h,m):
+        z=land[x,y]; boxes([((x,y,z+h/2),(.3,.3,h))],'wood',.03); it=[]
+        for i in(-1,0,1):
+            for j in(-1,0,1):
+                for k in(0,1):
+                    if (abs(i)+abs(j)==2 and (k==1 or random.random()<.4)): continue
+                    it.append(((x+i*.52,y+j*.52,z+h+k*.52),(.52,.52,.52)))
+        it.append(((x,y,z+h+1.04),(.52,.52,.52))); boxes(it,m,.04)
+    for x,y,h,m in((3,2,1.1,'leaf'),(1,1,1.4,'leaf2'),(3,-1,1.2,'leaf'),(-3,-2,1.2,'leaf'),(3,0,1.0,'leaf2'),(3,6,1.1,'leaf'),(7,1,.9,'leaf'),(-7,-2,.9,'leaf') ):
+        if (x,y) in land and land[x,y]==1: tree(x,y,h,m)
+    hx,hy=-.6,-1.2; q=lambda x,y,z:(hx+x,hy+y,z)
+    boxes([(q(0,0,1.6),(1.5,1.2,1.2))],'snow',.04)
+    boxes([(q(0,0,2.25+.2*k),(1.8,1.5-.42*k,.22)) for k in range(4)],'crimson',.03); boxes([(q(0,-.61,1.45),(.34,.06,.8))],'wood',.02); boxes([(q(u,-.61,1.7),(.28,.06,.3)) for u in(-.46,.46)]+[(q(.76,0,1.7),(.06,.3,.3))],'lamp',.02)
+def social():
+    setup(1200,630,(0,-12,0),lens=45,key=.85,fs=.9,focus=11.0)
+    ax=nrm((.42,-.1,1)); p0=V(2.35,0,.0)-ax*4.6; n=25; R=1.12; ax,u,v=frame(ax); rise=.385; st=.56
+    f=lambda i,o:p0+ax*rise*i+R*(math.cos(i*st+o)*u+math.sin(i*st+o)*v)
+    for o_ in(0,2.45):
+        d=np.linspace(0,n-1,n*10); C=np.array([f(i,o_) for i in d]); W=np.tile(ax,(len(C),1)); sweep(C,W,.17,.06,'gold')
+    for i in range(n):
+        a,b=f(i,0),f(i,2.45); m=(a+b)/2; g=(b-a)*.02
+        c1,c2=[('crimson','white'),('white','crimson'),('crimson','gold'),('gold','crimson')][random.randrange(4)]
+        tube([a,m-g],.085,c1); tube([m+g,b],.085,c2)
+    P('dust',(1,.7,.3),0,.3,1.6,(1,.6,.2))
+    for _ in range(26):
+        p=(random.uniform(-.5,7),random.uniform(2,6),random.uniform(-4,4)); ball(p,random.uniform(.015,.035),'dust')
+ALL=dict(hobbies=hobbies,portfolio=portfolio,experience=experience,online=online,cv=cv,cosmobiome=cosmobiome,**{'dam-toolkit':dam,'quantum-folding':quantum,'folding-landscape':landscape,'grid-ecosystem':grid},lrrk2=lrrk2,**{'hobby-dance':dance,'hobby-chess-cricket':chess,'hobby-games':games,'social-preview':social})
 if __name__=='__main__':
-    import time,traceback
+    import time,traceback,os
     mode=sys.argv[1]
     for k in sys.argv[2:] or ALL:
         t0=time.time()
         try:
             random.seed(4); np.random.seed(4); ALL[k](); s=bpy.context.scene
-            if mode=='p': s.render.resolution_percentage=int(480/s.render.resolution_x*100); s.cycles.samples=12
+            if mode=='p': s.render.resolution_percentage=int(int(os.environ.get('PW',480))/s.render.resolution_x*100); s.cycles.samples=12
             else: s.cycles.samples=32; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.06
             s.render.filepath=f'{mode}_{k}.png'; bpy.ops.render.render(write_still=True); print('OK',k,round(time.time()-t0,1),flush=True)
         except Exception: traceback.print_exc()

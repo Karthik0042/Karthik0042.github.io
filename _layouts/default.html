@@ -20,9 +20,8 @@ layout: compress
 
     {{ content }}
 
-    <link rel="stylesheet" href="{{ base_path }}/assets/css/footer.css">
     <div class="page__footer">
-      <footer></footer>
+      {% include footer-bar.html %}
     </div>
 
     <script src="{{ base_path }}/assets/js/jagged.js" defer></script>

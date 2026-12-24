@@ -1,0 +1,6 @@
+{% comment %}
+Row of numbers. {% raw %}{% include stat-row.html stats="3.1x|further in 750 steps;60%|of the food absorbed" %}{% endraw %} (value|label pairs separated by ;)
+{% endcomment %}{% assign stats = include.stats | split: ";" %}
+<ul class="stat-row">
+{% for s in stats %}{% assign parts = s | split: "|" %}<li><strong>{{ parts[0] | strip }}</strong> <span>{{ parts[1] | strip }}</span></li>{% endfor %}
+</ul>

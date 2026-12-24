@@ -11,7 +11,7 @@
    - [data-dna-shape="J"]  Home hero and DNA stage (gold/red trim); [data-jag-outline="none"] skips trim
    - .courses-panel, .course-detail__card, .video-card  (crimson trim)
    - .project-card--featured (gold/red trim), .interest-card (crimson trim)
-   - .project-card, .work-tile, .video-embed, .video-card__summary-text  (no trim)
+   - .project-card, .work-tile, .work-figure__panel, .clip__frame, .video-embed, .video-card__summary-text  (no trim)
    - .author__avatar img  (profile photo, gold/red trim) */
 (function () {
   var AUTO = [
@@ -22,6 +22,8 @@
     { sel: '.project-card', J: 4, outline: null },
     { sel: '.interest-card', J: 6, outline: 'crimson' },
     { sel: '.work-tile', J: 4, outline: null },
+    { sel: '.work-figure__panel', J: 5, outline: null },
+    { sel: '.clip__frame', J: 4, outline: null },
     { sel: '.video-embed', J: 7, outline: null },
     { sel: '.video-card__summary-text', J: 6, outline: null },
     { sel: '.author__avatar img', J: 9, outline: 'goldred' }

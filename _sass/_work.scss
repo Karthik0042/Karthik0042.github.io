@@ -1,0 +1,138 @@
+/* Project stories (_work/*.md, layout work): quiet reading pages. Column of about 70 characters;
+   figures, clips and numbers may run a little wider. */
+
+/* 16:9 project picture in the shared banner: shown whole, on the right */
+.page-banner--wide {
+  @media (min-width: 700px) {
+    aspect-ratio: auto;
+    min-height: 400px;
+    img { left: auto; right: 0; width: 72%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
+    .page-banner__text { max-width: 56%; }
+    .page__title { font-size: 2em; }
+  }
+  @media (min-width: 1200px) { .page__title { font-size: 2.3em; } }
+}
+
+.work-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 1em 2em;
+  max-width: 47rem;
+  margin: 0 auto 2.8em;
+  padding: 1.1em 0;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+
+  dt { margin: 0; color: $gold-color; font-size: 0.75em; letter-spacing: 0.12em; text-transform: uppercase; }
+  dd { margin: 0.2em 0 0; color: #d4d4d4; font-size: 0.93em; line-height: 1.45; }
+}
+
+.work-body {
+  color: #dcdcdc;
+  line-height: 1.7;
+
+  > * { max-width: 35rem; margin-left: auto !important; margin-right: auto !important; }
+  > .work-figure, > .clip-pair, > .stat-row { max-width: 47rem; }
+
+  h2, h3 { line-height: 1.3; scroll-margin-top: 120px; }
+  h2 { margin: 2.2em 0 0.7em; padding: 0; border: 0; color: $gold-color; font-size: 1.45em; }
+  h3 { margin: 1.8em 0 0.5em; color: #f5f5f5; font-size: 1.1em; }
+  > h2:first-child { margin-top: 0; }
+
+  p { margin-bottom: 1.2em; }
+  ul:not([class]), ol { margin-bottom: 1.3em; padding-left: 1.3em; }
+  li { margin-bottom: 0.45em; }
+  li::marker { color: $crimson-text; }
+  a { color: $gold-color; text-underline-offset: 3px; }
+  a:hover { color: $title-highlight-color; }
+}
+
+/* ---------- Figures: white plots on a light, hand-cut panel ---------- */
+
+.work-figure, .clip-pair {
+  display: block;
+  margin: 2.4em 0;
+
+  figcaption {
+    max-width: 35rem;
+    margin: 0.9em auto 0;
+    color: $muted-text;
+    font-family: inherit;
+    font-size: 0.86em;
+    line-height: 1.55;
+    text-align: left;
+  }
+}
+
+.work-figure__panel {
+  display: block;
+  padding: 1.4em;
+  background: #fff;
+
+  img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none !important; }
+  &:focus-visible { outline-offset: -10px; }
+  @media (max-width: 600px) { padding: 0.9em; }
+}
+.work-figure--tall .work-figure__panel { width: fit-content; margin: 0 auto; img { width: auto; max-width: 100%; max-height: 560px; } }
+
+/* ---------- Clips ---------- */
+
+.clip-pair { text-align: center; }
+
+.clip-pair__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8em;
+
+  @media (min-width: 600px) { gap: 1.6em; }
+}
+
+.clip { display: flex; flex-direction: column; justify-content: flex-end; }
+.clip__label { margin: 0 0 0.5em !important; color: #f5f5f5; font-size: 0.88em !important; font-weight: bold; line-height: 1.35; }
+.clip__frame { background: #000; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.clip-pair__toggle { margin: 1.2em 0 0; min-width: 8.5em; }
+
+/* ---------- Numbers ---------- */
+
+.work-body .stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 1.2em 2em;
+  margin: 2.2em 0;
+  padding: 0;
+  list-style: none;
+
+  li { margin: 0; padding-left: 1em; border-left: 3px solid $crimson-color; line-height: 1.4; }
+  strong { display: block; color: $gold-color; font-size: 1.7em; line-height: 1.2; }
+  span { color: #cfcfcf; font-size: 0.88em; }
+}
+
+/* ---------- Links and previous / next ---------- */
+
+.work-links { margin-top: 2.8em; }
+.work .page__content { padding-bottom: 3em; }
+
+.work-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4em 2em;
+  clear: both;
+  max-width: 47rem;
+  margin: 0 auto 2em;
+  padding-top: 1.6em;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+
+  a { color: #f5f5f5; font-weight: bold; line-height: 1.4; text-decoration: none; }
+  a:hover { color: $gold-color; }
+  span { display: block; margin-bottom: 0.25em; color: $gold-color; font-size: 0.8em; font-weight: normal; }
+  .work-nav__all { padding: 0.3em 0; color: $gold-color; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    .work-nav__next { grid-column: 2; text-align: right; }
+    .work-nav__all { grid-column: 1 / -1; }
+  }
+}
+
+@media print { .work-nav, .clip-pair__toggle { display: none !important; } }

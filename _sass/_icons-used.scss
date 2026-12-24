@@ -1,0 +1,39 @@
+/* Font Awesome, cut down to the icons the theme's templates name (the full set adds about 90 KB of CSS).
+   To use another icon, add its name to one of the two lists. */
+@import "vendor/font-awesome/functions";
+@import "vendor/font-awesome/variables";
+@import "vendor/font-awesome/mixins";
+@import "vendor/font-awesome/core";
+@import "vendor/font-awesome/fixed-width";
+
+$solid-used: "location-dot", "building-columns", "envelope", "link", "calendar", "clock", "key", "tags", "folder-open", "square-rss";
+$brands-used: "github", "linkedin", "bitbucket", "codepen", "dribbble", "kaggle", "stack-overflow", "bluesky", "facebook",
+  "facebook-f", "flickr", "foursquare", "goodreads", "google-plus-g", "instagram", "lastfm", "mastodon", "medium",
+  "pinterest", "soundcloud", "steam", "telegram", "tumblr", "twitter", "x-twitter", "vine", "weibo", "wikipedia-w",
+  "xing", "youtube", "zhihu", "researchgate";
+
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: $fa-font-display;
+  src: url("#{$fa-font-path}/fa-solid-900.woff2") format("woff2"), url("#{$fa-font-path}/fa-solid-900.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Brands";
+  font-style: normal;
+  font-weight: 400;
+  font-display: $fa-font-display;
+  src: url("#{$fa-font-path}/fa-brands-400.woff2") format("woff2"), url("#{$fa-font-path}/fa-brands-400.ttf") format("truetype");
+}
+
+.fas, .fa-solid { font-weight: 900; }
+.fab, .fa-brands { font-weight: 400; }
+
+@each $name in $solid-used {
+  .fa-#{$name}::before { content: unquote("\"#{map-get($fa-icons, $name)}\""); }
+}
+@each $name in $brands-used {
+  .fa-#{$name}::before { content: unquote("\"#{map-get($fa-brand-icons, $name)}\""); }
+}
