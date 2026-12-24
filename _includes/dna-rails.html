@@ -5,7 +5,6 @@ Uses a long 90 bp helix (dna-rail.glb); the camera distance is fitted to the str
 helix fills its width and runs off the top and bottom. Included from _layouts/default.html.
 {% endcomment %}{% include base_path %}
 <link rel="stylesheet" href="{{ base_path }}/assets/css/dna.css">
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <div class="dna-rail dna-rail--left" aria-hidden="true">
   <model-viewer src="{{ base_path }}/assets/models/dna-rail.glb" alt="" auto-rotate auto-rotate-delay="0" rotation-per-second="16deg" camera-orbit="0deg 90deg 40m" field-of-view="30deg" min-camera-orbit="auto 90deg 1m" max-camera-orbit="auto 90deg 400m" camera-controls disable-zoom disable-pan interaction-prompt="none" environment-image="neutral" exposure="1.1" shadow-intensity="0" touch-action="pan-y"></model-viewer>
 </div>
@@ -14,6 +13,23 @@ helix fills its width and runs off the top and bottom. Included from _layouts/de
 </div>
 <script>
 (function () {
+  /* The 3D library is about 1 MB, so load it only where the rails are actually shown. */
+  var wide = window.matchMedia('(min-width: 1440px)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var loaded = false;
+  function load() {
+    if (loaded || !wide.matches || calm.matches) return;
+    loaded = true;
+    self.ModelViewerElement = self.ModelViewerElement || {};
+    self.ModelViewerElement.meshoptDecoderLocation = '{{ base_path }}/assets/lib/model-viewer/meshopt_decoder.js';
+    self.ModelViewerElement.dracoDecoderLocation = '{{ base_path }}/assets/lib/model-viewer/draco/';
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = '{{ base_path }}/assets/lib/model-viewer/model-viewer.min.js';
+    document.head.appendChild(s);
+  }
+  load();
+  if (wide.addEventListener) wide.addEventListener('change', load);
   /* Fit the camera so the helix (about 2.9 units across incl. phosphates) fills the strip width. */
   var HALF_WIDTH = 1.45, TAN_HALF_FOV = Math.tan(15 * Math.PI / 180);
   function fit() {

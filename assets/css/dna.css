@@ -74,9 +74,9 @@
 .dna-hero__cta:hover { background: var(--dna-gold); color: #000 !important; }
 
 @media (max-width: 700px) {
-  .dna-hero { aspect-ratio: 4 / 3; }
-  .dna-hero img { width: 100%; opacity: 0.45; -webkit-mask-image: none; mask-image: none; }
-  .dna-hero__text { max-width: 85%; }
+  .dna-hero { aspect-ratio: auto; min-height: 380px; }
+  .dna-hero img { width: 100%; opacity: 0.32; -webkit-mask-image: none; mask-image: none; }
+  .dna-hero__text { left: 11%; max-width: 78%; }
   .dna-hero__title { font-size: 1.8em; }
 }
 
@@ -138,7 +138,8 @@
   border: 2px solid rgba(212, 175, 55, 0.7);
   animation: dna-pulse 2s ease-out infinite;
 }
-.dna-hotspot:hover, .dna-hotspot:focus-visible, .dna-hotspot.is-active { transform: scale(1.25); outline: none; }
+.dna-hotspot:hover, .dna-hotspot:focus-visible, .dna-hotspot.is-active { transform: scale(1.25); }
+.dna-hotspot:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .dna-hotspot.is-active { border-color: var(--dna-crimson); box-shadow: 0 0 16px var(--dna-crimson); }
 .dna-hotspot:not([data-visible]) { opacity: 0.12; pointer-events: none; }
 .dna-hotspot__label {
@@ -244,3 +245,23 @@
 @media (min-width: 1200px) {
   .page:has(.dna-home) { padding-left: 1em !important; padding-right: 1em !important; }
 }
+
+/* ---------- Section links shown when the 3D view can't run ---------- */
+.dna-explorer model-viewer:not(:defined) { visibility: hidden; }
+.dna-sections { display: none; }
+.is-fallback .dna-sections, .no-js .dna-sections { display: block; padding: 2.4em; }
+.is-fallback model-viewer, .no-js .dna-explorer model-viewer { position: absolute; inset: 0; visibility: hidden; }
+.is-fallback .dna-explorer__hint, .no-js .dna-explorer__hint { display: none; }
+.dna-sections ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1em; margin: 0; padding: 0; list-style: none; }
+.dna-sections li { margin: 0; }
+.dna-sections a {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35em;
+  height: 100%; min-height: 150px; padding: 1em;
+  border: 1px solid var(--dna-line);
+  background-size: cover; background-position: center;
+  color: #e2e2e2; text-decoration: none;
+}
+.dna-sections a:hover, .dna-sections a:focus-visible { border-color: var(--dna-gold); }
+.dna-sections strong { color: var(--dna-gold); font-size: 1.05em; }
+.dna-sections span { font-size: 0.8em; line-height: 1.45; }
+@media (max-width: 700px) { .is-fallback .dna-sections, .no-js .dna-sections { padding: 2em 1.6em; } }

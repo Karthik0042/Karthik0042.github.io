@@ -39,6 +39,7 @@
 
     .masthead__menu {
       flex: 1;
+      min-width: 0; /* lets the nav shrink, so extra links move into the menu */
     }
 
     a {

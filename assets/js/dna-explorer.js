@@ -16,6 +16,20 @@
   var hotspots = Array.prototype.slice.call(root.querySelectorAll('.dna-hotspot'));
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // If the 3D view can't run (no WebGL 2, blocked script, failed or very slow model), show the
+  // five sections as plain links instead. If the model turns up late, switch back to it.
+  function setFallback(on) { root.classList.toggle('is-fallback', on); }
+  function hasWebGL2() {
+    try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; }
+  }
+  if (!hasWebGL2()) setFallback(true);
+  mv.addEventListener('error', function () { setFallback(true); });
+  mv.addEventListener('load', function () { setFallback(false); });
+  window.addEventListener('load', function () {
+    if (!window.customElements || !customElements.get('model-viewer')) { setFallback(true); return; }
+    setTimeout(function () { if (!mv.loaded) setFallback(true); }, 10000);
+  });
+
   // Resting view: fit the camera so the horizontal helix (~11 units long) spans the stage width.
   var HOME_ORBIT = mv.getAttribute('camera-orbit');
   var TAN15 = Math.tan(15 * Math.PI / 180);
