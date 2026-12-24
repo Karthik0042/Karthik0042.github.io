@@ -103,7 +103,7 @@
 .author__avatar {
   display: table-cell;
   vertical-align: top;
-  width: 36px;
+  width: 56px;
   // set width only, for non-square avatars
   // height: 36px;
 
@@ -183,6 +183,7 @@
   font-family: $sans-serif;
   font-size: $type-size-2;
   font-weight: bold;
+  line-height: 1.2;
 }
 
 .sidebar .author__desktop {
@@ -242,7 +243,7 @@
   margin: 0.2em 0 0;
   font-size: $type-size-7;
   font-style: italic;
-  color: $primary-color;
+  color: $muted-text;
 
   @include breakpoint($large) {
     margin-bottom: 10px;

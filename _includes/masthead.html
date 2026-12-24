@@ -26,6 +26,10 @@
   var nav = document.getElementById('site-nav'), btn = nav.querySelector('button'), menu = nav.querySelector('.hidden-links');
   function sync() { btn.setAttribute('aria-expanded', String(!menu.classList.contains('hidden'))); }
   btn.addEventListener('click', function () { setTimeout(sync, 0); });
+  /* The first measurement can run before the fonts and photo settle; measure again so links that fit come back. */
+  window.addEventListener('load', function () { setTimeout(function () {
+    for (var i = menu.children.length; i > 0; i--) window.dispatchEvent(new Event('resize'));   /* one link returns per event */
+  }, 150); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || menu.classList.contains('hidden')) return;
     menu.classList.add('hidden'); btn.classList.remove('close'); sync(); btn.focus();

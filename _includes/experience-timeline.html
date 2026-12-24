@@ -1,0 +1,18 @@
+{% comment %}Timeline from _data/experience.yml, drawn as a DNA strand with a gold node per entry.{% endcomment %}
+{% for group in site.data.experience.groups %}
+<section class="timeline" id="{{ group.heading | slugify }}">
+  <h2 class="section-heading section-heading--left">{{ group.heading }}</h2>
+  <div class="timeline__strand">
+    {% for item in group.items %}
+      <article class="timeline__item">
+        {% if item.dates %}<p class="timeline__dates">{{ item.dates }}</p>{% endif %}
+        <h3 class="card-title">{{ item.role }}</h3>
+        {% if item.org %}<p class="timeline__org">{{ item.org }}</p>{% endif %}
+        {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+        {% if item.points.size > 0 %}<ul class="points">{% for p in item.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+        {% include link-list.html links=item.links title=item.role %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

@@ -1,7 +1,10 @@
 {% assign category_order = "Math and Computing|Core Biology|Computational Biology|Research Courses|Other" | split: "|" %}
+{% assign any_notes = false %}
+{% for c in site.courses %}{% if c.projects.size > 0 %}{% assign any_notes = true %}{% elsif c.learnings and c.learnings != "" %}{% assign any_notes = true %}{% endif %}{% endfor %}
 
 <div class="courses-panel" id="academic-courses">
   <h2 class="courses-panel__heading">Academic Courses</h2>
+  {% if any_notes %}<p class="courses-panel__legend"><span class="course-dot" aria-hidden="true"></span> has notes or a project</p>{% endif %}
 
   {% for category in category_order %}
     {% assign cat_courses = site.courses | where: "category", category | sort: "code" %}
@@ -10,7 +13,8 @@
         <h3 class="courses-category__heading">{{ category }}</h3>
         <ul class="courses-panel__list">
           {% for course in cat_courses %}
-            <li><a href="{{ course.url | relative_url }}">{{ course.name }}</a></li>
+            {% assign noted = false %}{% if course.projects.size > 0 %}{% assign noted = true %}{% elsif course.learnings and course.learnings != "" %}{% assign noted = true %}{% endif %}
+            <li><a href="{{ course.url | relative_url }}"><span class="course-code">{{ course.code }}{% if noted %} <span class="course-dot" aria-hidden="true"></span><span class="visually-hidden">(has notes or a project)</span>{% endif %}</span> {{ course.name }}</a></li>
           {% endfor %}
         </ul>
       </div>

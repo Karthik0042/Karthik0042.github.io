@@ -1,0 +1,12 @@
+{% comment %}Preprints and papers from _data/publications.yml. Pass cv=true for the plain CV style.{% endcomment %}
+{% if site.data.publications.size > 0 %}
+<section class="{% if include.cv %}cv__section{% else %}publications{% endif %}"{% unless include.cv %} id="publications"{% endunless %}>
+  <h2{% unless include.cv %} class="section-heading"{% endunless %}>Preprints</h2>
+  {% for p in site.data.publications %}
+  <div class="cv__entry">
+    <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+    <p class="cv__org">{{ p.authors }}. {{ p.venue }}</p>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}

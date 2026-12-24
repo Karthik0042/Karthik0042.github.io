@@ -11,9 +11,9 @@ Section text/links live in _data/dna_hotspots.yml. Usage: {% include dna-explore
 <section class="dna-hero" data-dna-shape="18">
   <img src="{{ base_path }}/images/dna/hero-1920.jpg" srcset="{{ base_path }}/images/dna/hero-960.jpg 960w, {{ base_path }}/images/dna/hero-1920.jpg 1920w, {{ base_path }}/images/dna/hero-3840.jpg 3840w" sizes="(min-width: 1200px) 75vw, 100vw" alt="Render of a white and gold DNA double helix unzipping at its centre" fetchpriority="high">
   <div class="dna-hero__text">
-    <p class="dna-hero__kicker">IIT Madras</p>
-    <h2 class="dna-hero__title">Explore my <span>profile</span></h2>
-    <p class="dna-hero__sub">An overview of my coursework, experience and interests. Select a gold node on the helix below to open a section.</p>
+    <p class="dna-hero__kicker">{{ page.hero_kicker | default: "IIT Madras" }}</p>
+    <h2 class="dna-hero__title">{{ page.hero_title | default: "Explore my" }} <span>{% if page.hero_title %}{{ page.hero_title_accent }}{% else %}profile{% endif %}</span></h2>
+    <p class="dna-hero__sub">{{ page.hero_sub | default: "An overview of my coursework, experience and interests. Select a gold node on the helix below to open a section." }}</p>
     <a class="dna-hero__cta" href="#dna-explorer">Explore &darr;</a>
   </div>
 </section>
@@ -42,5 +42,6 @@ Section text/links live in _data/dna_hotspots.yml. Usage: {% include dna-explore
     </aside>
   </div>
 </section>
+{% include selected-work.html %}
 </div>
 <script src="{{ base_path }}/assets/js/dna-explorer.js" defer></script>

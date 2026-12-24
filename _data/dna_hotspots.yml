@@ -2,9 +2,9 @@
 # Edit title / blurb / url freely. Do NOT change pos/normal unless the 3D model is re-exported
 # (phosphate coordinates in assets/models/dna-explorer.glb, which lies along the X axis; nudged outward; metres).
 - key: portfolio
-  title: "Portfolio"
+  title: "Projects"
   url: /portfolio/
-  blurb: "Coursework across the IIT Madras biology & engineering curriculum, plus the projects I've built along the way."
+  blurb: "Mars microbes, folding proteins and digital creatures, plus my courses at IIT Madras."
   image: /images/dna/portfolio.jpg
   pos: "4.250m -0.564m 1.171m"
   normal: "0.000m -0.434m 0.901m"
@@ -14,7 +14,7 @@
 - key: experience
   title: "Experience"
   url: /experience/
-  blurb: "Research, internships and roles that shaped how I work in the lab and beyond."
+  blurb: "Research at Harvard Medical School and IISc's Centre for Brain Research, internships, and iGEM since 2023."
   image: /images/dna/experience.jpg
   pos: "2.210m 0.764m 1.052m"
   normal: "0.000m 0.588m 0.809m"
@@ -22,9 +22,9 @@
   center: "2.210m 0m 0m"   # bubble centre on the (horizontal) helix axis
 
 - key: online
-  title: "Online Presence"
+  title: "Videos"
   url: /online-presence/
-  blurb: "Videos and features, including my iGEM Leadership Feature and thoughts on life in India and abroad."
+  blurb: "An iGEM leadership feature, and my views on life in India and abroad."
   image: /images/dna/online.jpg
   pos: "-0.170m -1.293m 0.136m"
   normal: "0.000m -0.995m 0.105m"
@@ -32,9 +32,9 @@
   center: "-0.170m 0m 0m"   # bubble centre on the (horizontal) helix axis
 
 - key: hobbies
-  title: "Hobbies and Interests"
+  title: "Beyond the Lab"
   url: /hobbies/
-  blurb: "What I get up to when I'm not in the lab."
+  blurb: "Dance, cricket, chess and games."
   image: /images/dna/hobbies.jpg
   pos: "-1.530m -0.383m -1.242m"
   normal: "0.000m -0.295m -0.956m"
@@ -42,9 +42,9 @@
   center: "-1.530m 0m 0m"   # bubble centre on the (horizontal) helix axis
 
 - key: cv
-  title: "CV / Resume"
+  title: "CV"
   url: /cv/
-  blurb: "Education, skills and achievements, all on one page."
+  blurb: "Education, preprints, research and skills on one page."
   image: /images/dna/cv.jpg
   pos: "-4.250m 1.210m -0.475m"
   normal: "0.000m 0.931m -0.365m"

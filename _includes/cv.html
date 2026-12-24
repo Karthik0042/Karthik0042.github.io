@@ -1,0 +1,69 @@
+{% comment %}CV built from _data/cv.yml, _data/experience.yml and the featured projects. Print styles: _sass/_print.scss.{% endcomment %}
+{% assign cv = site.data.cv %}{% assign pdf = site.static_files | where: "path", "/files/cv.pdf" | first %}{% assign featured = site.data.projects | where: "featured", true %}
+<div class="cv">
+  <p class="cv__actions">{% if pdf %}<a class="gold-btn" href="{{ '/files/cv.pdf' | relative_url }}" download>Download PDF</a>{% else %}<button class="gold-btn" type="button" onclick="window.print()">Print or save as PDF</button>{% endif %}</p>
+  <div class="cv__print-head">
+    <p class="cv__name">{{ site.author.name }}</p>
+    <p>{{ site.author.employer }}, {{ site.author.location }} &middot; {{ site.author.email }} &middot; github.com/{{ site.author.github }} &middot; {{ site.url | remove: "https://" }}</p>
+  </div>
+  {% if cv.education.size > 0 %}
+  <section class="cv__section">
+    <h2>Education</h2>
+    {% for e in cv.education %}
+    <div class="cv__entry">
+      <div class="cv__row"><h3>{{ e.title }}</h3>{% if e.dates %}<p class="cv__dates">{{ e.dates }}</p>{% endif %}</div>
+      {% if e.place %}<p class="cv__org">{{ e.place }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% include publications.html cv=true %}
+  {% for group in site.data.experience.groups %}
+  <section class="cv__section">
+    <h2>{{ group.heading }}</h2>
+    {% for item in group.items %}
+    <div class="cv__entry">
+      <div class="cv__row"><h3>{{ item.role }}</h3>{% if item.dates %}<p class="cv__dates">{{ item.dates }}</p>{% endif %}</div>
+      {% if item.org %}<p class="cv__org">{{ item.org }}</p>{% endif %}
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+      {% if item.points.size > 0 %}<ul class="points">{% for p in item.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  {% if featured.size > 0 %}
+  <section class="cv__section">
+    <h2>Selected projects</h2>
+    {% for p in featured %}
+    <div class="cv__entry">
+      <h3><a href="{{ '/portfolio/' | relative_url }}#project-{{ p.key }}">{{ p.title }}</a></h3>
+      {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+      {% if p.tools.size > 0 %}<p class="cv__org">{{ p.tools | join: ", " }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if cv.other_projects.size > 0 %}
+  <section class="cv__section">
+    <h2>Course and other projects</h2>
+    {% for p in cv.other_projects %}
+    <div class="cv__entry">
+      <div class="cv__row"><h3>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>{% if p.dates %}<p class="cv__dates">{{ p.dates }}</p>{% endif %}</div>
+      {% if p.detail %}<p class="cv__org">{{ p.detail }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if cv.honours.size > 0 %}
+  <section class="cv__section">
+    <h2>Honours</h2>
+    <ul class="points">{% for h in cv.honours %}<li>{{ h }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if cv.skills.size > 0 %}
+  <section class="cv__section">
+    <h2>Skills</h2>
+    <dl class="cv__skills">{% for s in cv.skills %}<div><dt>{{ s.group }}</dt><dd>{{ s.items | join: ", " }}</dd></div>{% endfor %}</dl>
+  </section>
+  {% endif %}
+</div>

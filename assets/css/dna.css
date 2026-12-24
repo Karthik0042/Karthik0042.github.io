@@ -37,7 +37,8 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 1;
-  max-width: 44%;
+  max-width: 40%;
+  text-shadow: 0 0 8px #000, 0 0 3px #000;
 }
 .dna-hero__text p, .dna-hero__text h2 { border: 0; padding: 0; }
 .dna-hero__kicker {
@@ -53,7 +54,7 @@
   font-size: 1.9em;
   line-height: 1.12;
 }
-.dna-hero__title span { color: var(--dna-gold); }
+.dna-hero__title span { display: inline-block; color: var(--dna-gold); }
 .dna-hero__sub {
   margin: 0 !important;
   color: #d6d6d6;
@@ -74,9 +75,8 @@
 .dna-hero__cta:hover { background: var(--dna-gold); color: #000 !important; }
 
 @media (max-width: 700px) {
-  .dna-hero { aspect-ratio: auto; min-height: 380px; }
+  .dna-hero { aspect-ratio: auto; }
   .dna-hero img { width: 100%; opacity: 0.32; -webkit-mask-image: none; mask-image: none; }
-  .dna-hero__text { left: 11%; max-width: 78%; }
   .dna-hero__title { font-size: 1.8em; }
 }
 
@@ -231,9 +231,16 @@
 
 /* Mid widths: the content column is narrow, so give the hero enough height for its text */
 @media (min-width: 701px) and (max-width: 1199px) {
-  .dna-hero { aspect-ratio: auto; min-height: 360px; }
-  .dna-hero__text { max-width: 55%; }
+  .dna-hero { aspect-ratio: auto; min-height: 380px; }
+  .dna-hero img { opacity: 0.75; }
 }
+/* Below desktop width the text sets the height of the hero, so it never reaches the cut edges */
+@media (max-width: 1199px) {
+  .dna-hero { display: flex; align-items: center; }
+  .dna-hero__text { position: relative; left: auto; top: auto; transform: none; max-width: none; padding: 3.4em 2.4em; text-shadow: 0 0 8px #000, 0 0 3px #000; }
+  .dna-hero__kicker { letter-spacing: 0.18em; }
+}
+@media (min-width: 701px) and (max-width: 1199px) { .dna-hero__text { max-width: 66%; padding-left: 3.4em; } }
 
 /* ---------- Hand-cut shapes (home) ----------
    assets/js/jagged.js cuts [data-dna-shape] boxes and adds a static glowing trim layer behind them. */
