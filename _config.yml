@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : "Karthik R"
 title_separator          : "-"
 name                     : &name "Karthik R"
-description              : &description "personal description"
+description              : &description "Karthik R, IIT Madras: computational biology projects, research, coursework and videos."
 url                      : https://Karthik0042.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "Karthik0042.github.io"
@@ -21,10 +21,10 @@ repository               : "Karthik0042.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "Realistic_pic.jpg"
+  avatar           : "avatar-400.jpg" # small copy of Realistic_pic.jpg
   name             : "Karthik R"
   pronouns         : # example: "she/her"  
-  bio              : "Life Finds a way"
+  bio              : "Life finds a way"
   location         : "Chennai"
   employer         : "IIT Madras"
   uri              : # URL
@@ -80,7 +80,6 @@ breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
 future                   : true
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
-talkmap_link             : false #change to true to add link to talkmap on talks page
 comments:
   provider               : # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
   disqus:
@@ -126,13 +125,15 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Open Graph/Twitter default site image
+og_image                 : "social-preview.jpg" # Open Graph/Twitter default site image
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
   type                   : # Person or Organization (defaults to Person)
   name                   : # If the user or organization name differs from the site's name
   links: # An array of links to social media profiles
+    - "https://github.com/Karthik0042"
+    - "https://www.linkedin.com/in/karthik-rajesh-803044251/"
 
 
 # Analytics
@@ -146,8 +147,59 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
+  # Kept in the repo but not published: Academic Pages demo files, and originals of resized images
+  - "_pages/archive-layout-with-content.md"
+  - "_pages/category-archive.html"
+  - "_pages/collection-archive.html"
+  - "_pages/markdown.md"
+  - "_pages/non-menu-page.md"
+  - "_pages/page-archive.html"
+  - "_pages/publications.md"
+  - "_pages/tag-archive.html"
+  - "_pages/talkmap.html"
+  - "_pages/talks.html"
+  - "_pages/teaching.html"
+  - "_pages/terms.md"
+  - "files/paper1.pdf"
+  - "files/paper2.pdf"
+  - "files/paper3.pdf"
+  - "files/slides1.pdf"
+  - "files/slides2.pdf"
+  - "files/slides3.pdf"
+  - "images/background.jpg"
+  - "images/masthead-bg.jpg"
+  - "images/New_Profile_Pic.jpg"
+  - "images/profile_pic.jpg"
+  - "images/Realistic_pic.jpg"
+  - "images/3953273590_704e3899d5_m.jpg"
+  - "images/500x300.png"
+  - "images/bio-photo-2.jpg"
+  - "images/bio-photo.jpg"
+  - "images/browserconfig.xml"
+  - "images/editing-talk.png"
+  - "images/foo-bar-identity-th.jpg"
+  - "images/foo-bar-identity.jpg"
+  - "images/image-alignment-1200x4002.jpg"
+  - "images/image-alignment-150x150.jpg"
+  - "images/image-alignment-300x200.jpg"
+  - "images/image-alignment-580x300.jpg"
+  - "images/mstile-144x144.png"
+  - "images/mstile-150x150.png"
+  - "images/mstile-310x150.png"
+  - "images/mstile-310x310.png"
+  - "images/mstile-70x70.png"
+  - "images/paragraph-indent.png"
+  - "images/paragraph-no-indent.png"
+  - "images/profile.png"
+  - "images/safari-pinned-tab.svg"
+  - "images/site-logo.png"
+  - "markdown_generator"
+  - "talkmap"
+  - "talkmap.ipynb"
+  - "talkmap.py"
+  # Everything else that is not part of the site
+  - CONTRIBUTING.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -159,7 +211,7 @@ exclude:
   - Gemfile
   - Gruntfile.js
   - LICENSE
-  - README
+  - README.md
   - Rakefile
   - assets/js/_main.js
   - assets/js/plugins
@@ -170,6 +222,7 @@ exclude:
   - node_modules
   - package.json
   - tmp
+  - tools
   - vendor
 keep_files:
   - .git
@@ -200,16 +253,7 @@ kramdown:
 
 # Collections
 collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
-  publications:
-    output: true
-    permalink: /:collection/:path/
   portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
     output: true
     permalink: /:collection/:path/
   experience:
@@ -221,6 +265,9 @@ collections:
   courses:
     output: true
     permalink: /courses/:path/
+  work: # project stories, linked from _data/projects.yml with `page:`
+    output: true
+    permalink: /work/:name/
   videos:
     output: false
 
@@ -245,24 +292,6 @@ defaults:
     values:
       layout: single
       author_profile: true
-  # _teaching
-  - scope:
-      path: ""
-      type: teaching
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _publications
-  - scope:
-      path: ""
-      type: publications
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
   # _portfolio
   - scope:
       path: ""
@@ -272,14 +301,6 @@ defaults:
       author_profile: true
       share: true
       comment: true
-  # _talks
-  - scope:
-      path: ""
-      type: talks
-    values:
-      layout: talk
-      author_profile: true
-      share: true
   # _experience
   - scope:
       path: ""
@@ -305,6 +326,14 @@ defaults:
       layout: course-single
       author_profile: true
       comments: true
+      sitemap: false # course files with notes or a project set this to true
+  # _work
+  - scope:
+      path: ""
+      type: work
+    values:
+      layout: work
+      author_profile: true
 
 
 # Sass/SCSS
@@ -346,12 +375,6 @@ whitelist:
 #  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
 #  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
 #  - <base_path/my-awesome-category/index.html ~> path: /
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
 # https://github.com/jekyll/jekyll-archives
 # jekyll-archives:
 #   enabled:

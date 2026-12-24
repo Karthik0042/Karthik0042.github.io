@@ -1,0 +1,10 @@
+{% comment %}One-line footer bar, fixed to the bottom of the window (assets/css/footer.css). Values come from `author` in _config.yml.{% endcomment %}
+<footer class="footer-bar">
+  <span class="footer-bar__name">{{ site.author.name }}</span>
+  <ul>
+    {% if site.author.email %}<li><a href="mailto:{{ site.author.email }}">Email</a></li>{% endif %}
+    {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>{% endif %}
+    {% if site.author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a></li>{% endif %}
+    <li><a href="{{ '/sitemap/' | relative_url }}">Sitemap</a></li>
+  </ul>
+</footer>

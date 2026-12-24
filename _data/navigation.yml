@@ -3,17 +3,17 @@ main:
   - title: "Home"
     url: /
 
-  - title: "Portfolio"
+  - title: "Projects"
     url: /portfolio/
 
   - title: "Experience"
     url: /experience/
 
-  - title: "Online Presence"
+  - title: "Videos"
     url: /online-presence/
 
-  - title: "Hobbies and Interests"
+  - title: "Beyond the Lab"
     url: /hobbies/
 
-  - title: "CV/Resume"
+  - title: "CV"
     url: /cv/

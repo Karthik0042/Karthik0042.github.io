@@ -1,0 +1,8 @@
+{% assign featured = site.data.projects | where: "featured", true %}{% if featured.size > 0 %}
+<section class="selected-work">
+<h2 class="section-heading">Selected work</h2>
+<div class="selected-work__row">
+{% for project in featured limit: 3 %}{% assign img = nil %}{% if project.image %}{% assign img_path = '/images/' | append: project.image %}{% assign img = site.static_files | where: "path", img_path | first %}{% endif %}<a class="work-tile" href="{% if project.page %}{{ project.page | relative_url }}{% else %}{{ '/portfolio/' | relative_url }}#project-{{ project.key }}{% endif %}">{% if img %}<img src="{{ img_path | relative_url }}" width="1200" height="675" alt="" loading="lazy">{% endif %}<div class="work-tile__body">{% if project.kicker %}<p class="kicker">{{ project.kicker }}</p>{% endif %}<h3 class="card-title">{{ project.title }}</h3>{% if project.page %}<p class="work-tile__more">Read the full story</p>{% endif %}</div></a>
+{% endfor %}</div>
+<p class="selected-work__more"><a href="{{ '/portfolio/' | relative_url }}">All projects and courses &rarr;</a></p>
+</section>{% endif %}

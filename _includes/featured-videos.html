@@ -18,16 +18,14 @@
 
         <h3 class="video-card__title">{{ video.title }}</h3>
 
+        {% if video.summary and video.summary != "" %}
         <details class="video-card__summary">
           <summary>Summary</summary>
           <div class="video-card__summary-text">
-            {% if video.summary and video.summary != "" %}
-              {{ video.summary | markdownify }}
-            {% else %}
-              <p class="course-detail__placeholder">Add a quick summary of this feature here.</p>
-            {% endif %}
+            {{ video.summary | markdownify }}
           </div>
         </details>
+        {% endif %}
       </div>
     {% endfor %}
   </div>

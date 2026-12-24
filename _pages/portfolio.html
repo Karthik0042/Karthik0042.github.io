@@ -1,16 +1,20 @@
 ---
 layout: archive
-title: "Portfolio"
+title: "Projects and Coursework"
 permalink: /portfolio/
 author_profile: true
+lead: "Digital creatures, Martian microbes and folding proteins, plus the courses I have taken at IIT Madras."
+description: "Projects by Karthik R in synthetic biology, protein folding, artificial life and ecosystem modelling, with his IIT Madras coursework."
+banner: "renders/portfolio.jpg"
+banner_alt: "Render of a protein ribbon with crimson strands and gold helices"
 ---
-
-{% include base_path %}
 
 {% for post in site.portfolio reversed %}
   {% include archive-single.html %}
 {% endfor %}
 
-{% include academic-courses.html %}
+{% include publications.html %}
 
 {% include projects-section.html %}
+
+{% include academic-courses.html %}

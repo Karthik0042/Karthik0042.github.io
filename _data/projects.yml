@@ -1,0 +1,110 @@
+# Project cards on the Projects page, in display order.
+- key: neuro-fluid
+  page: "/work/neuro-fluid/"
+  title: "Digital creatures that learn to find food"
+  kicker: "Artificial life, arXiv preprint 2026"
+  summary: "Soft-bodied creatures living in a simulated fluid, built on Flow Lenia. Each one has a small neural \"protobrain\", and evolution strategies tune it until the creature moves and forages."
+  highlights:
+    - "The project extends Flow Lenia with food, decay and a world whose edges wrap around."
+    - "Some creatures split in two on their own. Others push out lobes towards food. Both are resemblances in shape only."
+  tools: ["Python", "JAX", "Flow Lenia", "Evolution strategies"]
+  image: "projects/neuro-fluid.jpg"
+  image_alt: "Still from the Neuro-Fluid-Morphogenesis simulation showing soft-bodied digital creatures"
+  links:
+    - label: "Read the preprint"
+      url: "https://arxiv.org/abs/2612.09488"
+    - label: "Code on GitHub"
+      url: "https://github.com/Karthik0042/Neuro-Fluid-Morphogenesis"
+  featured: true
+
+- key: cosmobiome
+  page: "/work/cosmobiome/"
+  title: "Designing medicine from Martian soil"
+  kicker: "COSMOBIOME, iGEM 2024, gold medal"
+  summary: "A bacterium dissolves silica out of Martian soil, and a diatom uses it to build its cell walls. Together they are designed to run as a closed loop that makes drugs. I was Modelling Head."
+  highlights:
+    - "I worked on making acetaminophen and limonene efficiently, using genome-scale metabolic models."
+    - "I also built a dynamic model of how the bacterium dissolves silicon."
+  tools: ["Genome-scale models", "Dynamic modelling", "Synthetic biology"]
+  image: "renders/cosmobiome.jpg"
+  image_alt: "Render of glassy, spindle-shaped diatoms and rod-shaped bacteria on rust-red Martian ground"
+  links:
+    - label: "Team wiki"
+      url: "https://2024.igem.wiki/iit-madras/"
+  featured: true
+
+- key: dam-toolkit
+  page: "/work/dam-toolkit/"
+  title: "A switch for bacterial genes"
+  kicker: "EPIC, iGEM 2025, silver medal"
+  summary: "EPIC is designed to control gene expression in bacteria by adding methyl marks to DNA. It joins dCas9, a CRISPR protein that binds DNA without cutting it, to the enzyme Dam. I led the team."
+  highlights:
+    - "We developed a promoter that responds to methylation."
+    - "We built a dCas9-Dam plasmid with a flexible linker."
+  tools: ["CRISPR-dCas9", "Epigenetics", "Synthetic biology"]
+  image: "renders/dam-toolkit.jpg"
+  image_alt: "Render of a pale protein clamped around a DNA double helix, with one glowing crimson methyl mark"
+  links:
+    - label: "Team wiki"
+      url: "https://2025.igem.wiki/iit-madras/"
+  featured: true
+
+- key: quantum-folding
+  title: "Folding a protein on a quantum computer simulator"
+  kicker: "Undergraduate research, 2024"
+  summary: "I wrote protein folding on a simple lattice, with beads that either like or avoid water, as a quantum optimisation problem. Then I solved it with VQE in Qiskit."
+  highlights:
+    - "Done with Prof. Sanjib Senapati at IIT Madras."
+  tools: ["Python", "Qiskit", "VQE"]
+  image: "renders/quantum-folding.jpg"
+  image_alt: "Render of gold and white beads joined by crimson bonds, folded into a compact block on a faint lattice"
+  links: []
+  featured: false
+
+- key: folding-landscape
+  page: "/work/folding-landscape/"
+  title: "What protein language models make of 4,674 mutations"
+  kicker: "Protein language models, team of three"
+  summary: "We ran every single-point mutant of ubiquitin, barnase and GB1 through the protein language models ESM-2 and ESM-1v, then compared how far each mutation moves a protein inside the model with how unstable it is predicted to be."
+  highlights:
+    - "The further a mutant sits from the original, the less stable it tends to be. Spearman correlations ran from 0.17 to 0.57."
+    - "Team project for BT5340, Protein Folding and Stability."
+  tools: ["Python", "PyTorch", "Transformers", "ESM-2", "ESM-1v"]
+  image: "renders/folding-landscape.jpg"
+  image_alt: "Render of a funnel-shaped energy surface, gold at the rim and crimson in the well, with a glowing ball at the bottom"
+  links:
+    - label: "Code on GitHub"
+      url: "https://github.com/Karthik0042/BT5340_Protein_Folding"
+  featured: false
+
+- key: grid-ecosystem
+  page: "/work/grid-ecosystem/"
+  title: "A grid world where predators and prey evolve"
+  kicker: "Agent-based model, two-person project"
+  summary: "Herbivores look for food and carnivores hunt the herbivores. Their traits mutate and pass to their offspring, so the populations change over the generations."
+  highlights:
+    - "Six traits evolve in herbivores: speed, lifespan, memory, energy efficiency, how hard they chase food and how far they spot a predator."
+    - "Built by two of us for BT5240, Computational Systems Biology."
+  tools: ["Python", "NumPy", "Matplotlib"]
+  image: "renders/grid-ecosystem.jpg"
+  image_alt: "Render of a dark tiled board with small gold herbivores, crimson predators and green food dots"
+  links:
+    - label: "Code on GitHub"
+      url: "https://github.com/Karthik0042/BT5240_Trait-Driven-Grid-Model"
+  featured: false
+
+- key: lrrk2
+  title: "A computer search for LRRK2 inhibitors"
+  kicker: "Coursework, QSAR and docking"
+  summary: "LRRK2 is a protein linked to Parkinson's disease. This course project looks for molecules that might bind it, entirely on a computer."
+  highlights:
+    - "A QSAR model relates the structure of known LRRK2 inhibitors to their activity."
+    - "A pharmacophore screen of the ZINC15 library narrowed the search to 10 candidates, which were docked with SwissDock."
+    - "The work is computational only, with no lab testing."
+  tools: ["QSAR", "Pharmacophore screening", "ZINC15", "SwissDock"]
+  image: "renders/lrrk2.jpg"
+  image_alt: "Render of a ball-and-stick molecule sitting in the pocket of a translucent protein surface"
+  links:
+    - label: "Code on GitHub"
+      url: "https://github.com/Karthik0042/BT6320"
+  featured: false

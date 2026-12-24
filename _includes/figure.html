@@ -1,0 +1,9 @@
+{% comment %}
+Plot or picture on a light panel, with a caption. The picture opens full size when clicked.
+{% raw %}{% include figure.html src="work/x.jpg" alt="..." caption="..." width=1200 height=700 %}{% endraw %} (src is under /images/)
+(No blank lines or indentation, so Markdown pages pass it through as raw HTML.)
+{% endcomment %}{% assign fig_src = '/images/' | append: include.src | relative_url %}{% assign fig_w = include.width | default: 1200 | plus: 0 %}{% assign fig_h = include.height | default: 700 | plus: 0 %}
+<figure class="work-figure{% if fig_h >= fig_w %} work-figure--tall{% endif %}">
+<a class="work-figure__panel" href="{{ fig_src }}"><img src="{{ fig_src }}" width="{{ fig_w }}" height="{{ fig_h }}" alt="{{ include.alt | escape }}" loading="lazy"></a>
+{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

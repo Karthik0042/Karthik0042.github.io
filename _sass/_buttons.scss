@@ -17,7 +17,7 @@
   font-weight: bold;
   text-align: center;
   text-decoration: none;
-  background-color: $primary-color;
+  background-color: #5c6469;
   border: 0 !important;
   border-radius: $border-radius;
   cursor: pointer;
@@ -48,13 +48,13 @@
   /* for dark backgrounds */
 
   &--inverse {
-    color: $gray !important;
-    border: 1px solid $light-gray !important; /* override*/
-    background-color: #fff;
+    color: $gold-color !important;
+    border: 1px solid $gold-color !important; /* override*/
+    background-color: #101010;
 
     &:hover {
-      color: #fff !important;
-      border-color: $gray;
+      color: #000 !important;
+      background-color: $gold-color;
     }
   }
 

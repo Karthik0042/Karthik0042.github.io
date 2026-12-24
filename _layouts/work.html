@@ -1,0 +1,45 @@
+---
+layout: default
+---
+
+{% include base_path %}
+{% assign stories = site.data.projects | where_exp: "p", "p.page" %}
+{% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
+{% for p in stories %}
+  {% if found %}{% assign next = p %}{% break %}{% endif %}
+  {% if p.page == page.url %}{% assign found = true %}{% else %}{% assign prev = p %}{% endif %}
+{% endfor %}
+{% unless found %}{% assign prev = nil %}{% endunless %}
+
+<div id="main" role="main">
+  {% include sidebar.html %}
+
+  <article class="page work">
+    <div class="page__inner-wrap">
+      <header>{% include page-header.html %}</header>
+
+      {% if page.facts.size > 0 %}
+        <dl class="work-facts">
+          {% for f in page.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+        </dl>
+      {% endif %}
+
+      <section class="page__content work-body">
+        {{ content }}
+        {% if page.links.size > 0 %}
+          <div class="work-links">
+            <h2>Links</h2>
+            {% include link-list.html links=page.links title=page.title %}
+          </div>
+        {% endif %}
+      </section>
+
+      <nav class="work-nav" aria-label="More projects">
+        {% if prev %}<a class="work-nav__prev" href="{{ prev.page | relative_url }}" rel="prev"><span>&larr; Previous project</span> {{ prev.title }}</a>{% endif %}
+        {% if next %}<a class="work-nav__next" href="{{ next.page | relative_url }}" rel="next"><span>Next project &rarr;</span> {{ next.title }}</a>{% endif %}
+        <a class="work-nav__all" href="{{ '/portfolio/#projects' | relative_url }}">All projects</a>
+      </nav>
+    </div>
+  </article>
+</div>
+{% if content contains 'data-clip-pair' %}<script src="{{ base_path }}/assets/js/clips.js" defer></script>{% endif %}

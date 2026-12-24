@@ -10,13 +10,20 @@
    Targets:
    - [data-dna-shape="J"]  Home hero and DNA stage (gold/red trim); [data-jag-outline="none"] skips trim
    - .courses-panel, .course-detail__card, .video-card  (crimson trim)
-   - .video-embed, .video-card__summary-text  (no trim)
+   - .project-card--featured (gold/red trim), .interest-card (crimson trim)
+   - .project-card, .work-tile, .work-figure__panel, .clip__frame, .video-embed, .video-card__summary-text  (no trim)
    - .author__avatar img  (profile photo, gold/red trim) */
 (function () {
   var AUTO = [
     { sel: '.courses-panel', J: 20, outline: 'crimson' },
     { sel: '.course-detail__card', J: 16, outline: 'crimson' },
     { sel: '.video-card', J: 12, outline: 'crimson' },
+    { sel: '.project-card--featured', J: 7, outline: 'goldred' },
+    { sel: '.project-card', J: 4, outline: null },
+    { sel: '.interest-card', J: 6, outline: 'crimson' },
+    { sel: '.work-tile', J: 4, outline: null },
+    { sel: '.work-figure__panel', J: 5, outline: null },
+    { sel: '.clip__frame', J: 4, outline: null },
     { sel: '.video-embed', J: 7, outline: null },
     { sel: '.video-card__summary-text', J: 6, outline: null },
     { sel: '.author__avatar img', J: 9, outline: 'goldred' }
@@ -38,7 +45,8 @@
     var J = parseFloat(el.getAttribute('data-jag')) || 14;
     var w = el.offsetWidth, h = el.offsetHeight;
     if (!w || !h) return;
-    J = Math.min(J, w / 6, h / 6);
+    J = Math.min(J, w / 12, h / 12);   /* gentler on small boxes, so nothing important is cut off */
+    if (w < 500) J = Math.min(J, w / 34);   /* phones: shallow cuts that never reach the text */
     var pts = [];
     edgePoints(w, J).forEach(function (q) { pts.push([q[0], q[1]]); });            /* top */
     edgePoints(h, J).forEach(function (q) { pts.push([w - q[1], q[0]]); });        /* right */

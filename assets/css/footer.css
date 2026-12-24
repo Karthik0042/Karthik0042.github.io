@@ -1,7 +1,9 @@
 /* Footer bar fixed to the bottom of the window (all pages). */
-:root { --footer-bar-h: 56px; }
+:root { --footer-bar-h: 44px; }
 
-body { padding-bottom: var(--footer-bar-h); }
+html { scroll-padding-bottom: var(--footer-bar-h); }
+/* room for the bar; main.min.js also sets a margin for it, which would double the gap */
+body { padding-bottom: var(--footer-bar-h); margin-bottom: 0 !important; }
 
 .page__footer {
   position: fixed !important;
@@ -13,7 +15,27 @@ body { padding-bottom: var(--footer-bar-h); }
   margin: 0 !important;
   animation: none !important;
 }
-.page__footer footer { margin: 0 auto !important; padding: 0 !important; }
+.page__footer .footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0 1.6em;
+  height: 100%;
+  margin: 0 auto !important;
+  padding: 0 12px !important;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.footer-bar__name { color: #d4af37; font-weight: bold; }
+.footer-bar ul { display: flex; gap: 0 0.6em; margin: 0; padding: 0; list-style: none; }
+.footer-bar li { margin: 0; }
+.footer-bar a { display: flex; align-items: center; height: 36px; padding: 0 0.5em; }
+.footer-bar a:hover { color: #d4af37; }
+@media (max-width: 420px) {
+  .page__footer .footer-bar { justify-content: space-between; gap: 0 6px; padding: 0 10px !important; font-size: 13px; }
+  .footer-bar ul { gap: 0; }
+}
 
 /* Side DNA strands stop above the bar */
 .dna-rail { bottom: var(--footer-bar-h) !important; }

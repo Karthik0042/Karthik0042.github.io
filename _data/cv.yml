@@ -1,0 +1,24 @@
+# CV page.
+education:
+  - title: "Dual degree: M.Tech. in Complex Systems & Dynamics, B.S. in Biological Sciences"
+    place: "IIT Madras, Chennai"
+    dates: "Aug 2022 to Jul 2027 (expected)"
+honours:
+  - "iGEM gold medals, 2023 and 2024 (team)"
+  - "iGEM silver medal, 2025 (team)"
+  - "INSPIRE Scholarship for undergraduate studies"
+other_projects:
+  - { title: "QSAR for drug screening", dates: "Sep to Nov 2025", detail: "Protein Interactions: Computational Techniques", url: "https://github.com/Karthik0042/BT6320" }
+  - { title: "Agent-based ecosystem", dates: "Feb to May 2025", detail: "Computational Systems Biology", url: "https://github.com/Karthik0042/BT5240_Trait-Driven-Grid-Model" }
+  - { title: "Molecular dynamics of mouse acetylcholinesterase in GROMACS", dates: "Aug to Oct 2024", detail: "Computer Simulations of Biomolecular Systems" }
+  - { title: "Monte Carlo simulation of protein aggregation", dates: "Feb to Mar 2024", detail: "Biophysical Chemistry", url: "https://github.com/Karthik0042/BT2042_Coarse_Grained_Protein_dynamics" }
+  - { title: "Artificial immune system for classifying Parkinson's disease", dates: "Aug to Nov 2023" }
+skills:
+  - group: "Programming"
+    items: ["Python", "R", "MATLAB", "Qiskit", "Pandas", "NumPy", "NetworkX"]
+  - group: "Computational biology"
+    items: ["Molecular dynamics", "GROMACS", "SimBiology", "Metagenomics", "Machine learning"]
+  - group: "Other tools"
+    items: ["Google Analytics 4", "Excel", "Canva"]
+  - group: "Languages"
+    items: ["English (C1)", "Hindi (advanced)", "Tamil (advanced)", "French (beginner)", "German (beginner)"]

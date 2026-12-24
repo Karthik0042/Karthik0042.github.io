@@ -1,18 +1,44 @@
-/* ==========================================================================
-   PRINT STYLES
-   ========================================================================== */
-
-/*
-   Hide the following elements on print
-   ========================================================================== */
+/* Print styles: white paper, black text, content only (used most for the CV page) */
 
 @media print {
-  .masthead,
-  .toc,
-  .page__share,
-  .page__related,
-  .ads,
-  .page__footer {
-    display: none;
+  @page { margin: 12mm 15mm; }
+
+  .masthead, .toc, .sidebar, .dna-rail, .jag-back, .dna-explorer,
+  .page__share, .page__related, .page__footer, .cv__actions, .page-banner img, .page-banner::before {
+    display: none !important;
   }
+
+  html, body, #main, #main * {
+    background: none !important;
+    color: #000 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  body { margin: 0 !important; padding: 0 !important; background: #fff !important; font-size: 9.5pt; line-height: 1.35; }
+  #main, .page, .archive { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; float: none !important; }
+  .is-jagged, [data-dna-shape] { clip-path: none !important; -webkit-clip-path: none !important; }
+  .page-banner { display: block; min-height: 0; aspect-ratio: auto; }
+  .page-banner__text { max-width: none; padding: 0; }
+  .page__title { font-size: 20pt !important; text-align: left; }
+  a { text-decoration: none !important; }
+
+  /* CV: the name replaces the page title */
+  .page:has(.cv) header { display: none; }
+  .cv__print-head { display: block; margin-bottom: 12pt; }
+  .cv__name { font-size: 20pt !important; font-weight: bold; }
+  .cv__section { margin-bottom: 9pt; }
+  .cv__section > h2 { margin-bottom: 5pt; padding-bottom: 2pt; border-color: #000 !important; font-size: 12pt; break-after: avoid; }
+  .cv__entry { margin-bottom: 7pt; break-inside: avoid; }
+  .cv__skills div { margin-bottom: 2pt; }
+  .cv .points li { margin-bottom: 1pt; }
+  .points li::marker { color: #000; }
+}
+
+/* Tighter project lists in the printed CV */
+@media print {
+  .cv__section--compact .cv__org { display: none; }
+  .cv__section--compact .cv__entry { margin-bottom: 0.35em; }
 }
